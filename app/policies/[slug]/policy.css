@@ -1,0 +1,7 @@
+.legal { display: grid; grid-template-columns: 260px minmax(0, 68ch); gap: 40px clamp(32px, 7vw, 120px); }
+.legal header { grid-column: 1 / -1; } .legal .title { margin-bottom: 12px; }
+.legal nav { position: sticky; top: 100px; align-self: start; font-size: 16px; } .legal ol { list-style: none; padding: 0; margin: 0; } .legal nav a { display: block; padding: 5px 0; } .legal nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.legal-intro { font-size: 20px; } .legal article section { margin-top: 40px; scroll-margin-top: 100px; } .legal h2 { font-size: 27px; margin-bottom: 12px; }
+.legal article p + p, .legal article ul + p, .legal article p + ul { margin-top: 12px; } .legal article > p:last-child { margin-top: 44px; }
+.legal article ul { list-style: disc; padding-left: 22px; } .legal article li { padding: 3px 0; } .legal article a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .legal { grid-template-columns: minmax(0, 1fr); } .legal nav { display: none; } }
