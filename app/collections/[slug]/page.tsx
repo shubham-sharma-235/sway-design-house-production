@@ -28,11 +28,13 @@ export default async function CollectionPage({ params }: Props) {
     <div className="coll" data-tone={c.tone}>
       <header className="coll-top">
         <Photo src={c.cover} alt={c.coverAlt} sizes="(max-width: 760px) 100vw, 60vw" eager parallax />
-        <div><Lines as="h1" lines={[c.name]} /><p>{c.line}</p><QuoteButton piece={c.topic} label={c.cta} /></div>
+        <div>
+          <Lines as="h1" lines={[c.name]} /><p>{c.line}</p><QuoteButton piece={c.topic} label={c.cta} />
+        </div>
       </header>
 
       <section className="coll-body">
-        <div className="coll-intro" data-reveal="up"><h2>{c.heading}</h2><p>{c.intro}</p></div>
+        {/* <div className="coll-intro" data-reveal="up"><h2>{c.heading}</h2><p>{c.intro}</p></div> */}
         <ul className="coll-pieces" data-count={c.pieces.length}>
           {c.pieces.map((p) => {
             const card = <><Photo src={p.image} alt={p.alt} sizes="(max-width: 760px) 100vw, 40vw" reveal /><h3>{p.name}</h3><p>{p.note}</p></>;
