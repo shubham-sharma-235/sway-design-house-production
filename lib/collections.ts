@@ -10,7 +10,7 @@ const pick = (name: string, stock: string) => {
 
 export type Piece = { name: string; note: string; image: string; alt: string; href?: string };
 export type Collection = {
-  slug: string; name: string; tone: 'plum' | 'brick'; cover: string; coverAlt: string;
+  slug: string; name: string; line: string; tone: 'plum' | 'brick'; cover: string; coverAlt: string;
   heading: string; intro: string; pieces: Piece[];
   steps: [string, string][]; ask: string; askText: string; cta: string; topic: string;
 };
@@ -18,6 +18,7 @@ export type Collection = {
 export const collections: Collection[] = [
   {
     slug: 'sway-atelier', name: 'Sway Atelier', tone: 'plum',
+    line: 'Jackets made your way, down to the last pocket.',
     cover: pick('sway-atelier-cover', '/assets/collection-cover-one.png'), coverAlt: 'Woman in a line-patterned coat beside billowing red cloth',
     heading: 'Pick one, then change your mind',
     intro: 'Every jacket here is a starting point. Swap the lining, move a pocket or ask for it two shades darker.',
@@ -29,6 +30,7 @@ export const collections: Collection[] = [
   },
   {
     slug: 'sway-classics', name: 'Sway Classics', tone: 'brick',
+    line: 'Old saris, remade into pieces you’ll wear again.',
     cover: pick('sway-classics-cover', '/assets/IMG_3469.jpeg'), coverAlt: 'Woman holding up a printed cloth in red and cream',
     heading: 'Out of the trunk, back on the floor',
     intro: 'Some saris are too good to stay folded. We cut around the worn parts and give the best parts the best seats.',
