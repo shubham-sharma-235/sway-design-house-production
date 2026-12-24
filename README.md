@@ -5,7 +5,7 @@ A Next.js site: Home, Catalogue, Look book, Contact and policy pages.
     npm install
     npm run dev      # http://localhost:3000
 
-Needs Node 20.9 or newer.
+Needs Node 20.9 or newer 
 
 ## Where to change things
 
