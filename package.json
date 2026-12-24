@@ -1,1 +1,25 @@
-{"name":"phirki","version":"1.0.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"@fontsource-variable/archivo":"^5.3.1","@fontsource-variable/dm-sans":"^5.3.1","lenis":"^1.3.32","next":"^16.5.3","pdfjs-dist":"^6.5.438","react":"^19.3.1","react-dom":"^19.3.1"},"devDependencies":{"@types/node":"^26.6.12","@types/react":"^19.3.4","@types/react-dom":"^19.3.0","typescript":"^7.1.2"}}
+{
+  "name": "sway-design-house-production",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "lenis": "^1.3.32",
+    "next": "^16.5.3",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
