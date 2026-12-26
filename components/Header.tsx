@@ -35,9 +35,11 @@ export default function Header() {
   const found = products.filter((p) => !term || `${p.name} ${p.technique}`.toLowerCase().includes(term)).slice(0, 4);
   const link = (href: string) => {
     const label = nav.find((n) => n.href === href)?.label ?? 'Look book';
-    return <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>;
+    // Jacket pages belong to Atelier, so it stays underlined there too.
+    const here = pathname === href || (href === '/collections/sway-atelier' && pathname.startsWith('/catalogue'));
+    return <Link key={href} href={href} aria-current={here ? 'page' : undefined}>{label}</Link>;
   };
-  const left = ['/', '/catalogue'].map(link), right = ['/contact', '/look-book'].map(link);
+  const left = ['/', '/collections/sway-atelier', '/collections/sway-classics'].map(link), right = ['/contact', '/look-book'].map(link);
 
   return (
     <header className="header" data-hidden={(hidden && !panel) || undefined}>

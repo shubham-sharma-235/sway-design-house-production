@@ -41,15 +41,15 @@
 .duo-panel:first-child:hover ~ .duo-pin { rotate: -180deg; } .duo-panel:nth-child(2):hover ~ .duo-pin { rotate: 180deg; }
 
 .coll-top { display: grid; grid-template-columns: 1fr 1fr; min-height: min(calc(100svh - var(--bar, 68px)), 780px); background: var(--plum); color: var(--paper); }
-.coll[data-tone=brick] .coll-top { background: var(--brick); }
+.coll[data-tone=brick] .coll-top { background: var(--green); }
 .coll-top > div:last-child { align-self: end; padding: clamp(32px, 5vw, 76px); } .coll-top h1 { font-size: clamp(30px, 4.6vw, 54px); } .coll-top p { font-size: 20px; margin: 18px 0 30px; }
-.coll-top .pill { background: var(--paper); color: var(--ink); } .coll-top .pill::before { background: var(--plum); }
+.coll-top .pill { background: var(--paper); color: var(--ink); } .coll-top .pill::before { background: var(--plum); } .coll-top .pill:hover { color: var(--paper); }
 .coll-body { padding: clamp(56px, 8vw, 120px) var(--gutter); }
-.coll-intro { max-width: 680px; margin-bottom: clamp(36px, 5vw, 72px); } .coll h2 { font-size: clamp(32px, 3.8vw, 56px); margin-bottom: 16px; color: #fff; } .coll-intro p, .coll-ask p { font-size: 19px; }
+.coll-intro { max-width: 680px; margin-bottom: clamp(36px, 5vw, 72px); } .coll-intro h2, .coll-ask h2 { font-size: clamp(32px, 3.8vw, 56px); margin-bottom: 16px; color: #fff; } .coll-intro p, .coll-ask p { font-size: 19px; }
 .coll-pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.2vw, 32px); } .coll-pieces[data-count="2"] { grid-template-columns: 1fr 1fr; gap: 0; }
 .coll-pieces .photo { aspect-ratio: 4/5; margin-bottom: 14px; }
 .coll h3 { font-size: 24px; margin-bottom: 4px; }
-.coll-ask { background: var(--plum); padding: clamp(56px, 7vw, 108px) var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 120px); } .coll-ask .pill { margin-top: 26px;}
+.coll-ask { background: var(--plum); padding: clamp(56px, 7vw, 108px) var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 120px); } .coll-ask .pill { margin-top: 26px; background: var(--paper); color: var(--ink); }
 .coll-ask ol {  color: #f1f1f1!important; list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; align-content: center; } .coll-ask li p { font-size: 17px; }
 .coll-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 40px; padding: clamp(40px, 5vw, 72px) var(--gutter); } .coll-next b { font: 400 clamp(32px, 4.4vw, 66px)/1.1 var(--display); letter-spacing: -.025em; } .coll-next i { display: inline-block; font-style: normal; transition: transform .8s var(--glide); } .coll-next:hover i { transform: translateX(14px); }
 .coll-ask p{color: #c4c4c4;}

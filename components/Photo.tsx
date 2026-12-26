@@ -22,6 +22,7 @@ export default function Photo({ src, alt, sizes = '100vw', className = '', paral
   };
   // Catches files that failed before React was ready to hear about it.
   useEffect(() => { const i = img.current; if (i?.complete && i.currentSrc && !i.naturalWidth) setFailed(true); measure(); }, []);
+  if (!file) return <div className={`photo no-photo ${className}`}><span>Photo coming soon</span></div>;
   return (
     <div className={`photo ${className}`} data-reveal={reveal ? 'image' : undefined}>
       <div className="photo-in" data-parallax={parallax ? '' : undefined}>

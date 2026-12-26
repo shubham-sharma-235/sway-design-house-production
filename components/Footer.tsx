@@ -19,7 +19,8 @@ export default function Footer() {
         <nav aria-label="Quick links">
           <h3>Quick links</h3>
           <Link href="/">Home</Link>
-          <Link href="/catalogue">Catalogue</Link>
+          <Link href="/collections/sway-atelier">Atelier</Link>
+          <Link href="/collections/sway-classics">Classics</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/look-book">Look book</Link>
         </nav>
@@ -45,7 +46,7 @@ export default function Footer() {
         }}
       >
         <img
-          src="./assets/nav-logo-white-footer.png"
+          src="/assets/nav-logo-white-footer.png"
           alt=""
           style={{
             width: '1580px',

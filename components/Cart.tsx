@@ -44,7 +44,7 @@ export default function QuoteProvider({ children }: { children: ReactNode }) {
               setState('busy');
               setState((await send({ kind: 'enquiry', topic: 'Quote request', ...data })) ? 'done' : 'error');
             }}>
-              <label>Jacket<select name="piece" defaultValue={piece}><option value="">Several, or not sure yet</option>{products.map((p) => <option key={p.id}>{p.name}</option>)}</select></label>
+              <label>Jacket<select name="piece" defaultValue={piece}><option value="">Several, or not sure yet</option>{piece && !products.some((p) => p.name === piece) && <option>{piece}</option>}{products.map((p) => <option key={p.id}>{p.name}</option>)}</select></label>
               <label>How many?<input name="quantity" type="number" min={1} defaultValue={1} required /></label>
               <label>Name<input name="name" required autoComplete="name" /></label>
               <label>Email<input name="email" type="email" required autoComplete="email" /></label>

@@ -4,7 +4,7 @@ import '@fontsource-variable/archivo';
 import '@fontsource-variable/dm-sans';
 import './globals.css';
 
-// import CartProvider from '@/components/Cart';
+import CartProvider from '@/components/Cart';
 import Floating from '@/components/Floating';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en"><body>
-        <Header />{children}<Footer /><Floating />
+        <CartProvider><Header />{children}<Footer /><Floating /></CartProvider>
       <Motion />
     </body></html>
   );

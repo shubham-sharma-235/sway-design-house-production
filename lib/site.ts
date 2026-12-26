@@ -10,7 +10,8 @@ export const site = {
 
 export const nav = [
   { href: '/', label: 'Home' },
-  { href: '/catalogue', label: 'Catalogue' },
+  { href: '/collections/sway-atelier', label: 'Atelier' },
+  { href: '/collections/sway-classics', label: 'Classics' },
   // { href: '/look-book', label: 'Look book' },
   { href: '/contact', label: 'Contact' },
 ];

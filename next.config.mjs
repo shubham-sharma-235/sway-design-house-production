@@ -1,9 +1,9 @@
 import { existsSync, readdirSync } from 'node:fs';
 
-/** Files in a folder inside /public. Restart `npm run dev` after adding or renaming any. */
+/** Files in a folder inside /public, subfolders included. Restart `npm run dev` after adding or renaming any. */
 const list = (dir, type) => {
   const path = new URL(`./public/${dir}/`, import.meta.url);
-  return existsSync(path) ? readdirSync(path).filter((f) => type.test(f)).map((f) => `/${dir}/${f}`) : [];
+  return existsSync(path) ? readdirSync(path, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => type.test(f)).map((f) => `/${dir}/${f}`) : [];
 };
 const image = /\.(jpe?g|png|webp|avif)$/i;
 
@@ -14,5 +14,9 @@ const lookbook = list('lookbook', /\.pdf$/i)[0]; // the first PDF in /public/loo
 /** @type {import('next').NextConfig} */
 export default {
   images: { qualities: [75, 90] },
+  // The catalogue now lives on the Atelier page. Jacket pages (/catalogue/...) are unchanged.
+  async redirects() {
+    return [{ source: '/catalogue', destination: '/collections/sway-atelier', permanent: false }];
+  },
   env: { PHOTO_FILES: JSON.stringify(photos), LOGO_FILE: logo ? encodeURI(logo) : '', LOOKBOOK_FILE: lookbook ? encodeURI(lookbook) : '' },
 };

@@ -5,6 +5,7 @@ import { QuoteButton } from '@/components/Cart';
 import Lines from '@/components/Lines';
 import Photo from '@/components/Photo';
 import StickyCta from '@/components/StickyCta';
+import Grid from '@/app/catalogue/Grid';
 import { collections } from '@/lib/collections';
 import '@/components/collections.css';
 
@@ -33,15 +34,13 @@ export default async function CollectionPage({ params }: Props) {
         </div>
       </header>
 
-      <section className="coll-body">
-        {/* <div className="coll-intro" data-reveal="up"><h2>{c.heading}</h2><p>{c.intro}</p></div> */}
-        <ul className="coll-pieces" data-count={c.pieces.length}>
-          {c.pieces.map((p) => {
-            const card = <><Photo src={p.image} alt={p.alt} sizes="(max-width: 760px) 100vw, 40vw" reveal /><h3>{p.name}</h3><p>{p.note}</p></>;
-            return <li key={p.name}>{p.href ? <Link href={p.href}>{card}</Link> : card}</li>;
-          })}
-        </ul>
-      </section>
+      {c.photos ? (
+        <section className="coll-body">
+          <ul className="coll-pieces" data-count={c.photos.length}>
+            {c.photos.map((src, i) => <li key={src}><Photo src={src} alt={`${c.name}, photo ${i + 1}`} sizes="(max-width: 760px) 100vw, 50vw" reveal /></li>)}
+          </ul>
+        </section>
+      ) : <Grid />}
 
       <section className="coll-ask">
         <div data-reveal="up"><h2>{c.ask}</h2><p>{c.askText}</p><QuoteButton piece={c.topic} label={c.cta} /></div>
