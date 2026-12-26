@@ -4,7 +4,7 @@ export const site = {
   email: 'hello@example.com',
   phone: '+91 00000 00000',
   whatsapp: '', // digits only, e.g. 919812345678. While empty, the chat button opens /contact
-  instagram: 'https://www.instagram.com/',
+  instagram: 'https://www.instagram.com/sway.atlr/',
   facebook: 'https://www.facebook.com/',
 };
 
