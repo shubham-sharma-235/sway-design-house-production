@@ -24,7 +24,7 @@ export const collections: Collection[] = [
   {
     slug: 'sway-atelier', name: 'Sway Atelier', tone: 'plum',
     line: 'Jackets made your way, down to the last pocket.',
-    cover: pick('sway-atelier-cover', '/assets/collection-cover-one.JPG'), coverAlt: 'Woman in a line-patterned coat beside billowing red cloth',
+    cover: pick('sway-atelier-cover', '/assets/collection-cover-one.jpg'), coverAlt: 'Woman in a line-patterned coat beside billowing red cloth',
     heading: 'Pick one, then change your mind',
     intro: 'Every jacket here is a starting point. Swap the lining, move a pocket or ask for it two shades darker.',
     steps: [['Choose', 'Start from any jacket you like.'], ['Tweak', 'Tell us the fit, colour and details.'], ['Agree', 'We send a quote before any cutting starts.']],
