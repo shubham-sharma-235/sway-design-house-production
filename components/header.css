@@ -1,5 +1,13 @@
-/* Navbar: two links, logo, two links. Change the logo size here. */
+/* Navbar. Change the logo size here. */
 .custom-logo { display: block; height: 42px; width: auto; max-width: 180px; object-fit: contain; transition: opacity .4s ease; }
 .wordmark:hover .custom-logo { opacity: .7; }
 .tools { align-items: center; } .tools .nav { margin-right: 14px; }
 @media (max-width: 760px) { .custom-logo { height: 34px; max-width: 130px; } }
+
+/* Collections dropdown */
+.drop { position: relative; } .drop > button { display: flex; align-items: center; gap: 8px; padding: 4px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .4s var(--ease); } .drop > button[data-here] { background-size: 100% 1.5px; }
+.drop > button svg { width: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .6s var(--glide); } .drop[data-open] > button svg { transform: rotate(180deg); }
+.drop-menu { position: absolute; left: -24px; top: 100%; padding-top: 18px; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .35s ease, transform .6s var(--glide), visibility 0s .35s; } .drop[data-open] .drop-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.drop-menu > div { display: grid; gap: 8px; justify-items: start; min-width: 190px; padding: 18px 24px 20px; background: var(--paper); box-shadow: 0 14px 34px rgb(0 0 0 / .12); }
+.menu-group { display: grid; gap: 10px; } .menu-group span { font: 400 17px var(--body); color: #6d5f5a; } .menu-group a { padding-left: 18px; }
+@media (max-width: 1000px) { .bar .nav { gap: 20px; } }

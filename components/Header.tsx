@@ -13,6 +13,7 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [panel, setPanel] = useState<'search' | 'menu' | null>(null);
   const [q, setQ] = useState('');
+  const [drop, setDrop] = useState(false);
 
   useEffect(() => {
     let last = scrollY;
@@ -24,9 +25,9 @@ export default function Header() {
     addEventListener('scroll', onScroll, { passive: true });
     return () => removeEventListener('scroll', onScroll);
   }, []);
-  useEffect(() => setPanel(null), [pathname]);
+  useEffect(() => { setPanel(null); setDrop(false); }, [pathname]);
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setPanel(null);
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setPanel(null); setDrop(false); } };
     addEventListener('keydown', esc);
     return () => removeEventListener('keydown', esc);
   }, []);
@@ -39,12 +40,25 @@ export default function Header() {
     const here = pathname === href || (href === '/collections/sway-atelier' && pathname.startsWith('/catalogue'));
     return <Link key={href} href={href} aria-current={here ? 'page' : undefined}>{label}</Link>;
   };
-  const left = ['/', '/collections/sway-atelier', '/collections/sway-classics'].map(link), right = ['/contact', '/look-book'].map(link);
+  const collections = ['/collections/sway-atelier', '/collections/sway-classics'].map(link);
+  const inCollections = pathname.startsWith('/collections') || pathname.startsWith('/catalogue');
+  const right = ['/contact', '/look-book'].map(link);
 
   return (
-    <header className="header" data-hidden={(hidden && !panel) || undefined}>
+    <header className="header" data-hidden={(hidden && !panel && !drop) || undefined}>
       <div className="bar">
-        <nav className="nav" aria-label="Main">{left}</nav>
+        <nav className="nav" aria-label="Main">
+          {link('/')}
+          {/* Opens on hover with a mouse, and on click, tap or Enter. */}
+          <div className="drop" data-open={drop || undefined}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setDrop(true)} onPointerLeave={(e) => e.pointerType === 'mouse' && setDrop(false)}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDrop(false)}>
+            <button aria-expanded={drop} aria-controls="collections-menu" data-here={inCollections || undefined}
+              onClick={(e) => setDrop(e.detail && matchMedia('(hover: hover)').matches ? true : !drop)}>Collections <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg></button>
+            <div className="drop-menu" id="collections-menu" inert={!drop}><div>{collections}</div></div>
+          </div>
+          {link('/craft')}
+        </nav>
         <button className="icon burger" aria-expanded={panel === 'menu'} aria-label="Menu" onClick={() => setPanel(panel === 'menu' ? null : 'menu')}><i /><i /></button>
         <Link href="/" className="wordmark" aria-label={`${site.name}, home`}><Logo /></Link>
         <div className="tools">
@@ -54,7 +68,7 @@ export default function Header() {
           </button> */}
         </div>
       </div>
-      {panel === 'menu' && <nav className="panel menu" aria-label="Mobile">{left}{right}</nav>}
+      {panel === 'menu' && <nav className="panel menu" aria-label="Mobile">{link('/')}<div className="menu-group"><span>Collections</span>{collections}</div>{link('/craft')}{right}</nav>}
       {panel === 'search' && (
         <div className="panel">
           <input type="search" autoFocus placeholder="Search jackets" aria-label="Search jackets" value={q} onChange={(e) => setQ(e.target.value)} />

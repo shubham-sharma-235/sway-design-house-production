@@ -1,0 +1,32 @@
+/* Craft page: photos on the left, tabs and text that stay in view on the right. */
+.cr { display: grid; grid-template-columns: 1.35fr 1fr; align-items: start; }
+.cr-photos { min-width: 0; animation: page .8s ease; }
+.cr-slider { position: relative; }
+.cr-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; outline-offset: -4px; } .cr-track::-webkit-scrollbar { display: none; }
+.cr-track .photo { flex: 0 0 100%; height: calc(100svh - var(--bar)); min-height: 540px; scroll-snap-align: start; scroll-snap-stop: always; }
+.cr-controls { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 20px; padding: 70px 28px 22px 92px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .5)); pointer-events: none; } .cr-controls button { pointer-events: auto; }
+.cr-controls > button { width: 44px; height: 44px; font-size: 24px; transition: transform .6s var(--glide); } .cr-controls > button:first-child:hover { transform: translateX(-5px); } .cr-controls > button:last-child:hover { transform: translateX(5px); }
+.cr-bars { flex: 1; display: flex; gap: 8px; } .cr-bars button { flex: 1; height: 30px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; opacity: .4; transition: opacity .5s; } .cr-bars button[aria-current], .cr-bars button:hover { opacity: 1; }
+.cr-more { display: grid; grid-template-columns: 1fr 1fr; } .cr-more .photo { aspect-ratio: 4/5; }
+
+.cr-side { position: sticky; top: var(--bar); padding: clamp(28px, 4.4vh, 52px) var(--gutter) 28px clamp(28px, 4vw, 64px); }
+.cr-side h1 { font-size: clamp(40px, 4.4vw, 64px); margin-bottom: 22px; }
+.cr-tabs { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-bottom: clamp(18px, 3vh, 32px); }
+.cr-tabs button { padding: 8px 0; color: #6d5f5a; background: linear-gradient(var(--plum), var(--plum)) 0 100% / 0 2px no-repeat; transition: background-size .7s var(--glide), color .3s; } .cr-tabs button:hover { color: var(--ink); } .cr-tabs button[aria-selected=true] { color: var(--plum); background-size: 100% 2px; }
+.cr-text { animation: rise .8s var(--glide); }
+.cr-story { font: 400 clamp(21px, 1.9vw, 27px)/1.32 var(--display); letter-spacing: -.015em; }
+.cr-text dl { margin: 22px 0; } .cr-text dl div { display: grid; grid-template-columns: 116px 1fr; padding: 6px 0; } .cr-text dt { color: #6d5f5a; } .cr-text dd { margin: 0; }
+.cr-text h2 { font-size: 20px; margin-bottom: 12px; } .cr-text ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 400px; } .cr-text li .photo { aspect-ratio: 4/5; margin-bottom: 8px; } .cr-text li span { display: block; font-size: 14px; line-height: 1.3; }
+.cr-all { display: inline-block; margin-top: 20px; padding: 6px 0; font-weight: 600; } .cr-all span { display: inline-block; transition: transform .6s var(--glide); } .cr-all:hover span { transform: translateX(8px); }
+
+.cr-end { display: grid; grid-template-columns: repeat(3, 1fr); } .cr-end .photo { aspect-ratio: 4/5; } .cr-end .photo:first-child { grid-column: 1 / -1; aspect-ratio: auto; height: 86vh; }
+
+@media (max-width: 900px) {
+  .cr { grid-template-columns: minmax(0, 1fr); }
+  /* Heading and tabs first and always in reach, then photos, then text. */
+  .cr-side { display: contents; } .cr-side h1 { order: 0; padding: 26px var(--gutter) 0; margin-bottom: 10px; }
+  .cr-tabs { order: 1; position: sticky; top: var(--bar); z-index: 5; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px var(--gutter); margin: 0; background: #f8f6f1; } .cr-tabs button { white-space: nowrap; }
+  .cr-text { order: 2; padding: 24px var(--gutter) 40px; } .cr-photos { order: 3; }
+  .cr-track .photo { height: 72svh; min-height: 0; } .cr-controls { padding: 60px 20px 16px; }
+}
+@media (max-width: 760px) { .cr-end { grid-template-columns: 1fr; } .cr-end .photo:first-child { height: 62vh; } }
