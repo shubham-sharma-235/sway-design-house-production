@@ -9,51 +9,152 @@ const pick = (...names: string[]) => names.flatMap((n) => {
   return file ? [encodeURI(file)] : [];
 });
 
-/** Text comes from the Craft Library tab of SWAY_Website_Master. */
-const rows: { name: Technique; story: string; process: string; region: string; slides: string[]; more: string[] }[] = [
+/**
+ * Block printing: text from the approved page design. For the other crafts, the first line of
+ * `technique` comes from the Craft Library sheet and the rest is draft text to review.
+ */
+const rows: {
+  id: string; technique: Technique; title: string; hindi: string; line: string;
+  tabs: [string, string[]][]; stepsTitle: string; steps: [string, string][];
+  photos: [string, string][]; piece: string; cover: string;
+}[] = [
   {
-    name: 'Bandhani', region: 'Jodhpur and Kutch',
-    story: 'A traditional resist-dye textile distinguished by small, individually tied points that reveal patterns when opened.',
-    process: 'Sections of cloth are tied before dyeing to resist colour and form the pattern.',
-    slides: pick('DSC09499', 'DSC09469', 'DSC09714', 'DSC09823', 'DSC09545'), more: pick('DSC09472', 'DSC09494'),
+    id: 'bandhani', technique: 'Bandhani', title: 'Bandhani', hindi: 'बांधनी',
+    line: 'One knot, one dot, tied by hand.',
+    tabs: [
+      ['Origin', [
+        'Bandhani takes its name from a word for tying. It has been practised in Rajasthan and Gujarat for generations.',
+        'Ours is made in Jodhpur and Kutch.',
+      ]],
+      ['Technique', [
+        'Sections of cloth are tied before dyeing to resist colour and form the pattern.',
+        'Dyeing usually moves from light shades to dark, with fresh knots added between baths to protect each colour.',
+      ]],
+      ['At Sway', [
+        'Look for diagonal lines, rings and small crosses. Some pieces add rows of white kantha stitch, and one joins black and sage cloth as patchwork.',
+      ]],
+    ],
+    stepsTitle: 'From knot to cloth',
+    steps: [
+      ['Mark', 'The pattern is drawn lightly on the cloth.'],
+      ['Tie', 'Each point is pinched and wrapped with thread.'],
+      ['Dye', 'Colour reaches everything except the knots.'],
+      ['Open', 'The threads come away and the dots appear.'],
+    ],
+    photos: [['DSC09499', 'Close view of a blue bandhani jacket'], ['DSC09475', 'Sleeve of a black and sage bandhani jacket']],
+    piece: 'coral-bandhani-jacket', cover: 'DSC09823',
   },
   {
-    name: 'Dabu print', region: 'Bagru, Rajasthan',
-    story: 'Mud-resist printing creates distinctive patterns through the interaction of printed resist and dyed cloth.',
-    process: 'A resist paste is applied to cloth before dyeing, then removed to reveal the pattern.',
-    slides: pick('DSC09396', 'DSC09514', 'DSC09353', 'DSC09457', 'DSC09604'), more: pick('DSC09401', 'DSC09605'),
+    id: 'tie-dye', technique: 'Tie-dye', title: 'Tie and dye', hindi: 'टाई एंड डाई',
+    line: 'Fold, bind, and let the dye decide.',
+    tabs: [
+      ['Origin', [
+        'Cloth is folded and bound in many parts of the world. In Rajasthan, it has long been used to make bright, flowing patterns.',
+        'Ours is made in Jodhpur.',
+      ]],
+      ['Technique', [
+        'Selected areas of a textile resist dye through binding or folding.',
+        'Colour runs into the open areas and fades where the binding holds. Some pieces keep the crinkle left by the ties.',
+      ]],
+      ['At Sway', [
+        'You will see marbled surfaces, broad flowing lines and layered colour. Two of the jackets are finished with kantha stitch by hand.',
+      ]],
+    ],
+    stepsTitle: 'From fold to cloth',
+    steps: [
+      ['Gather', 'The cloth is folded, rolled or crumpled.'],
+      ['Bind', 'Ties hold it firmly in place.'],
+      ['Dye', 'Colour runs in and fades at the binding.'],
+      ['Open', 'The cloth is untied, opened and dried.'],
+    ],
+    photos: [['DSC07825', 'Man rinsing dyed cloth in a pool of water'], ['DSC09812', 'Sleeves of a fuchsia and ivory tie-dye jacket']],
+    piece: 'fuchsia-tie-dye-jacket', cover: 'DSC09814',
   },
   {
-    name: 'Block print', region: 'Sanganer and Bagru, Rajasthan',
-    story: 'Repeated motifs reflect the rhythm of hand-placed printing blocks.',
-    process: 'Designs are transferred onto fabric using carved blocks.',
-    slides: pick('DSC09669', 'DSC09437', 'DSC09737', 'DSC09772', 'DSC09840'), more: pick('DSC09665', 'DSC09838'),
+    id: 'dabu-print', technique: 'Dabu print', title: 'Dabu', hindi: 'दाबू',
+    line: 'Printed in mud, revealed in dye.',
+    tabs: [
+      ['Origin', [
+        'Dabu is a mud-resist print from Rajasthan. The pattern is stamped in paste rather than colour, and shows only after dyeing.',
+        'Ours is made in Bagru, near Jaipur, one of the places best known for it.',
+      ]],
+      ['Technique', [
+        'A resist paste is applied to cloth before dyeing, then removed to reveal the pattern.',
+        'The paste is mixed from ingredients such as clay, lime and gum. Sawdust is often scattered over the wet print to help it dry.',
+      ]],
+      ['At Sway', [
+        'Here it becomes brushstrokes, zigzags, leaves and small flowers. Several jackets are finished with a contrasting running stitch.',
+      ]],
+    ],
+    stepsTitle: 'From mud to cloth',
+    steps: [
+      ['Mix', 'Clay, lime and gum are worked into a paste.'],
+      ['Print', 'The paste is stamped on with carved blocks.'],
+      ['Dye', 'The cloth takes colour around the mud.'],
+      ['Wash', 'The mud lifts off and the pattern stays.'],
+    ],
+    photos: [['DSC07129', 'Hand pressing a carved block onto striped cloth'], ['DSC07820', 'Man washing a length of cloth in water']],
+    piece: 'burgundy-dabu-jacket', cover: 'DSC09396',
   },
   {
-    name: 'Tie-dye', region: 'Jodhpur, Rajasthan',
-    story: 'The gathering, folding or tying of cloth creates organic patterns and tonal variation.',
-    process: 'Selected areas of a textile resist dye through binding or folding.',
-    slides: pick('DSC09814', 'DSC09636', 'DSC09327', 'DSC09812', 'DSC09634'), more: pick('DSC09329', 'DSC09806'),
+    id: 'block-print', technique: 'Block print', title: 'Block printing', hindi: 'ब्लॉक प्रिंटिंग',
+    line: 'One block, one impression, repeated by hand.',
+    tabs: [
+      ['Origin', [
+        'Hand block printing has deep roots in western India. In Rajasthan, the towns of Sanganer and Bagru are well known for it.',
+        'Gujarat has its own printing traditions, among them Ajrakh from Kutch. Each region is known for its motifs and colours.',
+      ]],
+      ['Technique', [
+        'Designs are transferred onto fabric using carved blocks.',
+        'There is usually one block for each colour. The printer uses the edge of the last impression to place the next.',
+      ]],
+      ['At Sway', [
+        'Expect small flowering buti, paisley and all-over geometrics. On some jackets, loops of coloured thread are worked across the pockets.',
+      ]],
+    ],
+    stepsTitle: 'From block to cloth',
+    steps: [
+      ['Carve', 'The motif is cut into a wooden block.'],
+      ['Mix', 'Dye or paste is spread evenly in a tray.'],
+      ['Print', 'The block is pressed onto cloth by hand, again and again.'],
+      ['Finish', 'The cloth is dried, and washed where the dye needs it.'],
+    ],
+    photos: [['A7C08022', 'Older printer in a cap stamping cloth by hand'], ['DSC07122', 'Printers gathered around a long table in the workshop']],
+    piece: 'ivory-patchwork-jacket', cover: 'DSC09669',
   },
   {
-    name: 'Appliqué', region: 'Barmer, Rajasthan',
-    story: 'Layered textile shapes create motifs, contrast and surface texture.',
-    process: 'Fabric pieces are placed onto a base textile and secured with stitches.',
-    slides: pick('DSC09307', 'DSC09288', 'DSC09297'), more: pick('DSC09294', 'DSC09313'),
+    id: 'applique', technique: 'Appliqué', title: 'Appliqué', hindi: 'एप्लीक',
+    line: 'Small pieces, stitched into a whole.',
+    tabs: [
+      ['Origin', [
+        'Appliqué builds a pattern by stitching one cloth onto another. In Rajasthan, the Barmer region is known for this kind of handwork.',
+        'Ours is made in Barmer.',
+      ]],
+      ['Technique', [
+        'Fabric pieces are placed onto a base textile and secured with stitches.',
+        'Edges are turned under so each shape sits neatly. Extra thread work can then be added on top.',
+      ]],
+      ['At Sway', [
+        'Our rust jacket is covered in small leaves, with orange thread work running in curved vertical panels.',
+      ]],
+    ],
+    stepsTitle: 'From piece to panel',
+    steps: [
+      ['Cut', 'Shapes are cut from spare lengths of cloth.'],
+      ['Place', 'They are laid out on the base fabric.'],
+      ['Stitch', 'Each edge is turned and sewn by hand.'],
+      ['Finish', 'Thread work outlines and joins the shapes.'],
+    ],
+    photos: [['DSC06247', 'Hands cutting patterned cloth on a table'], ['DSC09299', 'Back of a rust red appliqué jacket']],
+    piece: 'rust-applique-jacket', cover: 'DSC09307',
   },
 ];
 
-export const crafts = rows.map((r) => ({
+export const crafts = rows.map(({ photos, piece, cover, ...r }) => ({
   ...r,
-  id: r.name.normalize('NFKD').replace(/[^a-zA-Z0-9 -]/g, '').toLowerCase().replaceAll(' ', '-'),
-  jackets: products.filter((p) => p.technique === r.name).map(({ id, name, image }) => ({ id, name, image })),
+  photos: photos.flatMap(([n, alt]) => pick(n).map((src) => ({ src, alt }))),
+  cover: pick(cover)[0] ?? '',
+  /** The jacket shown under "Pieces in this craft". Falls back to the first one in this craft. */
+  piece: products.find((p) => p.id === piece) ?? products.find((p) => p.technique === r.technique),
 }));
 export type Craft = (typeof crafts)[number];
-
-/** Shown after the crafts, at the end of the page. The first one is the wide photo. */
-export const workshop: [string, string][] = ([
-  ['A7C08123', 'Printer leaning across a long table of cloth'],
-  ['A7C08022', 'Older printer in a cap stamping cloth by hand'],
-  ['DSC07825', 'Man rinsing dyed cloth in a pool of water'],
-  ['DSC06554', 'Printer pressing a wooden block onto cloth'],
-] as const).flatMap(([n, alt]) => pick(n).map((src): [string, string] => [src, alt]));

@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { craftLinks } from '@/lib/craft-links';
 import { products } from '@/lib/products';
 import { nav, site } from '@/lib/site';
 import Logo from './Logo';
@@ -13,7 +14,7 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [panel, setPanel] = useState<'search' | 'menu' | null>(null);
   const [q, setQ] = useState('');
-  const [drop, setDrop] = useState(false);
+  const [drop, setDrop] = useState('');
 
   useEffect(() => {
     let last = scrollY;
@@ -25,9 +26,9 @@ export default function Header() {
     addEventListener('scroll', onScroll, { passive: true });
     return () => removeEventListener('scroll', onScroll);
   }, []);
-  useEffect(() => { setPanel(null); setDrop(false); }, [pathname]);
+  useEffect(() => { setPanel(null); setDrop(''); }, [pathname]);
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setPanel(null); setDrop(false); } };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setPanel(null); setDrop(''); } };
     addEventListener('keydown', esc);
     return () => removeEventListener('keydown', esc);
   }, []);
@@ -42,22 +43,27 @@ export default function Header() {
   };
   const collections = ['/collections/sway-atelier', '/collections/sway-classics'].map(link);
   const inCollections = pathname.startsWith('/collections') || pathname.startsWith('/catalogue');
+  const crafts = craftLinks.map((c) => <Link key={c.href} href={c.href} aria-current={pathname === c.href ? 'page' : undefined}>{c.label}</Link>);
   const right = ['/contact', '/look-book'].map(link);
+
+  /** Opens on hover with a mouse, and on click, tap or Enter. */
+  const dropdown = (id: string, label: string, here: boolean, items: ReactNode) => (
+    <div className="drop" data-open={drop === id || undefined}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setDrop(id)} onPointerLeave={(e) => e.pointerType === 'mouse' && setDrop('')}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDrop('')}>
+      <button aria-expanded={drop === id} aria-controls={`${id}-menu`} data-here={here || undefined}
+        onClick={(e) => setDrop(e.detail && matchMedia('(hover: hover)').matches ? id : drop === id ? '' : id)}>{label} <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg></button>
+      <div className="drop-menu" id={`${id}-menu`} inert={drop !== id}><div>{items}</div></div>
+    </div>
+  );
 
   return (
     <header className="header" data-hidden={(hidden && !panel && !drop) || undefined}>
       <div className="bar">
         <nav className="nav" aria-label="Main">
           {link('/')}
-          {/* Opens on hover with a mouse, and on click, tap or Enter. */}
-          <div className="drop" data-open={drop || undefined}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setDrop(true)} onPointerLeave={(e) => e.pointerType === 'mouse' && setDrop(false)}
-            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDrop(false)}>
-            <button aria-expanded={drop} aria-controls="collections-menu" data-here={inCollections || undefined}
-              onClick={(e) => setDrop(e.detail && matchMedia('(hover: hover)').matches ? true : !drop)}>Collections <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg></button>
-            <div className="drop-menu" id="collections-menu" inert={!drop}><div>{collections}</div></div>
-          </div>
-          {link('/craft')}
+          {dropdown('collections', 'Collections', inCollections, collections)}
+          {dropdown('craft', 'Craft', pathname.startsWith('/craft'), crafts)}
         </nav>
         <button className="icon burger" aria-expanded={panel === 'menu'} aria-label="Menu" onClick={() => setPanel(panel === 'menu' ? null : 'menu')}><i /><i /></button>
         <Link href="/" className="wordmark" aria-label={`${site.name}, home`}><Logo /></Link>
@@ -68,7 +74,7 @@ export default function Header() {
           </button> */}
         </div>
       </div>
-      {panel === 'menu' && <nav className="panel menu" aria-label="Mobile">{link('/')}<div className="menu-group"><span>Collections</span>{collections}</div>{link('/craft')}{right}</nav>}
+      {panel === 'menu' && <nav className="panel menu" aria-label="Mobile">{link('/')}<div className="menu-group"><span>Collections</span>{collections}</div><div className="menu-group"><span>Craft</span>{crafts}</div>{right}</nav>}
       {panel === 'search' && (
         <div className="panel">
           <input type="search" autoFocus placeholder="Search jackets" aria-label="Search jackets" value={q} onChange={(e) => setQ(e.target.value)} />

@@ -11,3 +11,4 @@
 .drop-menu > div { display: grid; gap: 8px; justify-items: start; min-width: 190px; padding: 18px 24px 20px; background: var(--paper); box-shadow: 0 14px 34px rgb(0 0 0 / .12); }
 .menu-group { display: grid; gap: 10px; } .menu-group span { font: 400 17px var(--body); color: #6d5f5a; } .menu-group a { padding-left: 18px; }
 @media (max-width: 1000px) { .bar .nav { gap: 20px; } }
+.menu { max-height: calc(100dvh - var(--bar)); overflow-y: auto; } .menu-group a { font-size: 27px; }

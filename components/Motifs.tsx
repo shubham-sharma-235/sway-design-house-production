@@ -50,11 +50,15 @@ const values = [
   }
 ];
 
-const LAST = values.length - 1;
-
 /** Phone slider styles. Wider screens keep the existing .values layout. */
 const css = `
 .values-timeline { display: none; }
+
+/* Laptops: images shrink to fit their column, so the last one isn't cut off. */
+@media (min-width: 768px) {
+  .values-slider .values > li { min-width: 0; }
+  .values-slider .values > li > img { max-width: 100%; height: auto; }
+}
 
 @media (max-width: 767px) {
   .values-slider { --p: 0; }
@@ -67,15 +71,19 @@ const css = `
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+    /* run to the screen edge, so the next card peeks in */
+    margin-right: calc(var(--gutter) * -1);
+    padding-right: var(--gutter);
   }
   .values-slider .values::-webkit-scrollbar { display: none; }
 
-  /* One full card per view. The scroll reveal is switched off here,
+  /* Small square cards that scale with the phone. The scroll reveal is switched off here,
      otherwise cards 2-4 would still be fading in as they are swiped to. */
   .values-slider .values > li {
     box-sizing: border-box;
-    flex: 0 0 100%;
-    width: 100%;
+    --card: min(68vw, 300px, 58vh);
+    flex: 0 0 var(--card);
+    width: var(--card);
     min-width: 0;
     max-width: none;
     margin: 0;
@@ -89,8 +97,7 @@ const css = `
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
-    max-height: 58vh; /* keeps image, title and text on one screen */
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     -webkit-user-select: none;
     user-select: none;
@@ -199,7 +206,10 @@ export default function Values() {
     if (!dragging.current || !el) return;
     dragging.current = false;
     const max = maxScroll();
-    const target = (Math.round((el.scrollLeft / max) * LAST) / LAST) * max;
+    // Settle on the nearest card.
+    const first = el.children[0] as HTMLElement;
+    const stops = Array.from(el.children, (c) => Math.min(max, (c as HTMLElement).offsetLeft - first.offsetLeft));
+    const target = stops.reduce((a, b) => (Math.abs(b - el.scrollLeft) < Math.abs(a - el.scrollLeft) ? b : a));
     el.scrollTo({ left: target, behavior: 'smooth' });
     // Turn snapping back on once the card has settled.
     window.setTimeout(() => { if (!dragging.current) el.style.scrollSnapType = ''; }, 500);
