@@ -1,7 +1,8 @@
 'use client';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from 'pdfjs-dist';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { QuoteButton } from '@/components/Cart';
+import { QuoteButton, WhatsAppButton } from '@/components/Cart';
+import '@/components/collections.css';
 import './lookbook.css';
 
 /** One PDF page. It is drawn shortly before it scrolls into view, and again if its width changes. */
@@ -47,18 +48,6 @@ export default function PdfBook({ file }: { file: string }) {
   const [ratio, setRatio] = useState(0.75);
   const [failed, setFailed] = useState('');
   const [page, setPage] = useState(1);
-  const [canFill, setCanFill] = useState(false);
-  const [filled, setFilled] = useState(false);
-  const frame = useRef<HTMLElement>(null);
-
-  // iPhones don't allow web pages to go full screen, so the button is left out there.
-  useEffect(() => {
-    setCanFill(document.fullscreenEnabled ?? false);
-    const change = () => setFilled(document.fullscreenElement === frame.current);
-    document.addEventListener('fullscreenchange', change);
-    return () => document.removeEventListener('fullscreenchange', change);
-  }, []);
-  const toggle = () => (filled ? document.exitFullscreen() : frame.current!.requestFullscreen()).catch(() => {});
 
   useEffect(() => {
     let task: PDFDocumentLoadingTask | undefined, gone = false;
@@ -88,7 +77,7 @@ export default function PdfBook({ file }: { file: string }) {
   }, [file]);
 
   return (
-    <section className="book-frame" ref={frame}>
+    <section className="book-frame">
       <h1 className="book-title">Look book</h1>
       <div className="book" data-lenis-prevent tabIndex={0} role="region" aria-label="Look book pages">
         {doc && Array.from({ length: doc.numPages }, (_, i) => <Sheet key={i} doc={doc} n={i + 1} ratio={ratio} onSeen={setPage} />)}
@@ -98,8 +87,8 @@ export default function PdfBook({ file }: { file: string }) {
       </div>
       <div className="book-bar">
         {doc && <span>{page} / {doc.numPages}</span>}
-        {canFill && <button className="book-fill" onClick={toggle}>{filled ? 'Exit full screen' : 'Full screen'}</button>}
-        <QuoteButton piece="" label="Get a quote" />
+        <WhatsAppButton about="the look book" />
+        <QuoteButton />
       </div>
     </section>
   );

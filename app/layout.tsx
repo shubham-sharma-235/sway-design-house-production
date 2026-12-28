@@ -12,7 +12,7 @@ import Motion from '@/components/Motion';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { default: `SWAY Design House | Contemporary Design House Rooted in Indian Craft`, template: `%s | ${site.name}`},
+  title: { default: `Sway Design House | Contemporary Design House Rooted in Indian Craft`, template: `%s | ${site.name}`},
   description: 'Jackets in hand-printed, tie-dyed and hand-stitched cloth.',
   icons: {
     icon: [

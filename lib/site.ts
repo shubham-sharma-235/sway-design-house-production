@@ -1,9 +1,10 @@
 /** Everything you are likely to edit first: brand, contact details, photos, copy. */
 export const site = {
   name: 'Sway',
-  email: 'hello@example.com',
-  phone: '+91 00000 00000',
-  whatsapp: '', // digits only, e.g. 919812345678. While empty, the chat button opens /contact
+  email: 'pr@swayatelier.com',
+  phone: '', // e.g. '+91 98123 45678'. While empty, the footer leaves it out
+  whatsapp: '', // with country code, digits only, e.g. '919812345678'. While empty, WhatsApp buttons open /contact
+  calendly: 'https://calendly.com/pr-swayatelier/30min', // every "Request a quote" button
   instagram: 'https://www.instagram.com/sway.atlr/',
   facebook: 'https://www.facebook.com/',
 };
@@ -14,6 +15,7 @@ export const nav = [
   { href: '/collections/sway-classics', label: 'Classics' },
   { href: '/craft', label: 'Craft' },
   // { href: '/look-book', label: 'Look book' },
+  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
 

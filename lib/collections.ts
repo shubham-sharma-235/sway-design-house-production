@@ -34,7 +34,7 @@ export const collections: Collection[] = [
   {
     slug: 'sway-classics', name: 'Sway Classics', tone: 'brick',
     line: 'Old saris, remade into pieces you’ll wear again.',
-    cover: pick('sway-classics-cover', '/assets/IMG_3469.JPEG'), coverAlt: 'Woman holding up a printed cloth in red and cream',
+    cover: pick('sway-classics-cover', '/assets/IMG_3469.JPEG'), coverAlt: 'Woman seen from behind with her arms out, in a cream and gold outfit made from sari cloth',
     heading: 'Out of the trunk, back on the floor',
     intro: 'Some saris are too good to stay folded. We cut around the worn parts and give the best parts the best seats.',
     // Shows sway-classics-1, sway-classics-2 and so on. Until you add those, these two of your photos stand in.

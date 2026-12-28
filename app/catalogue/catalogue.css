@@ -1,20 +1,17 @@
 /* Catalogue cards, jacket pages and the quote panel. Colours come from globals.css. */
 .rack .card-img { display: block; } .rack { margin-top: 28px; }
-.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 14px; } .card-actions .pill { padding: 10px 24px; }
-.quote-link { font-weight: 600; padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 80% / 100% 1.5px no-repeat; transition: background-size .5s cubic-bezier(.16, 1, .3, 1); } .quote-link:hover { background-size: 0 1.5px; background-position: 100% 80%; }
-
-.form.quote { grid-template-columns: 1fr; gap: 20px; } .quote-note { font-size: 20px; margin-bottom: 22px; }
+.rack h2 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); } .rack .card:hover h2 a { background-size: 100% 1px; }
 
 .jacket { padding: 32px var(--gutter) clamp(56px, 7vw, 108px); }
 .jacket-back { display: inline-block; padding: 8px 0; margin-bottom: 18px; }
 .jacket-body { display: grid; grid-template-columns: 1.3fr minmax(340px, 1fr); gap: clamp(28px, 5vw, 84px); align-items: start; }
-.jacket-info { position: sticky; top: 92px; } .jacket-info h1 { font-size: clamp(34px, 3.8vw, 58px); margin-bottom: 20px; } .jacket-intro { font-size: 18px; margin-bottom: 26px; } .jacket-points { list-style: disc; padding-left: 20px; margin-bottom: 26px; }
-.jacket-info .facts { margin-bottom: 28px; } .jacket-info dt { color: #6d5f5a; }
-.colour-note { margin: 28px 0; padding: 20px 22px 12px; background: #efe6dc; }
+.jacket-info { position: sticky; top: 92px; } .jacket-info h1 { font-size: clamp(27px, 2.5vw, 38px); margin-bottom: 14px; } .jacket-intro { font-size: 16px; } .jacket-info dt { color: #6d5f5a; }
+.colour-note { margin-top: 10px; font-size: 14px; color: #6d5f5a; }
+.jacket-info .facts { display: flex; flex-wrap: wrap; gap: 10px 0; margin: 20px 0 22px; } .jacket-info .facts div { display: block; padding: 0 18px; border-left: 1px solid var(--blush); max-width: 60%; } .jacket-info .facts div:first-child { padding-left: 0; border: 0; } .facts dt { font-size: 13px; } .facts dd { font-size: 15px; line-height: 1.35; }
 .jacket-info details { border-top: 1.5px solid var(--blush); } .jacket-info details:last-child { border-bottom: 1.5px solid var(--blush); }
-.jacket-info summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding: 16px 0; font: 400 21px var(--display); } .jacket-info summary::-webkit-details-marker { display: none; }
+.jacket-info summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding: 13px 0; font: 400 17px var(--display); } .jacket-info summary::-webkit-details-marker { display: none; }
 .jacket-info summary::after { content: '+'; transition: transform .5s cubic-bezier(.16, 1, .3, 1); } .jacket-info [open] summary::after { transform: rotate(45deg); }
-.jacket-info details > :not(summary) { padding-bottom: 20px; } .jacket-info dl { margin: 0; } .jacket-info dl div { display: grid; grid-template-columns: 110px 1fr; padding: 5px 0; } .jacket-info dd { margin: 0; }
+.jacket-info details > :not(summary) { padding-bottom: 16px; font-size: 15px; } .jacket-info dl { margin: 0; } .jacket-info dl div { display: grid; grid-template-columns: 110px 1fr; padding: 5px 0; } .jacket-info dd { margin: 0; }
 
 .views { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; } .views button { grid-column: span 3; cursor: zoom-in; } .views button:first-child { grid-column: 1 / -1; }
 .views button:nth-child(4n + 4) { grid-column: 1 / -1; } .views .photo { aspect-ratio: 4/5; } .views button:first-child .photo { aspect-ratio: 1; } .views button:nth-child(4n + 4) .photo { aspect-ratio: 3/2; }
@@ -35,4 +32,3 @@
   .views { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); } .views button { flex: 0 0 82%; scroll-snap-align: center; } .views button .photo, .views button:first-child .photo, .views button:nth-child(4n + 4) .photo { aspect-ratio: 4/5; }
   .next-up ul { grid-template-columns: repeat(3, 60vw); overflow-x: auto; margin-right: calc(var(--gutter) * -1); }
 }
-@media (max-width: 760px) { .card-actions .pill { width: 100%; text-align: center; } .card-actions { gap: 2px; } .card-actions .quote-link { margin: 0 auto; } }

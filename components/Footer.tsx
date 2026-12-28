@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
 import { policies } from '@/lib/policies';
+import { phoneLink } from '@/lib/contact';
 import { site } from '@/lib/site';
 import { QuoteButton } from './Cart';
 import './footer.css';
@@ -13,7 +14,7 @@ export default function Footer() {
           <h2>Get in Touch</h2>
           <p>For enquiries, orders, or any questions, <br />
             feel free to get in touch.</p>
-          <QuoteButton piece="" className="pill" label="Get a quote" />
+          <QuoteButton className="pill" label="Get a quote" />
         </section>
 
         <nav aria-label="Quick links">
@@ -21,6 +22,7 @@ export default function Footer() {
           <Link href="/">Home</Link>
           <Link href="/collections/sway-atelier">Atelier</Link>
           <Link href="/collections/sway-classics">Classics</Link>
+          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/look-book">Look book</Link>
         </nav>
@@ -28,9 +30,7 @@ export default function Footer() {
         <section>
           <h3>Get in touch</h3>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>
-            {site.phone}
-          </a>
+          {site.phone && <a href={phoneLink()}>{site.phone}</a>}
         </section>
       </div>
 

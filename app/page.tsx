@@ -39,7 +39,7 @@ export default function Home() {
       <Photo className="intro-a" src={photo.introLarge} alt="Three people looking over a length of printed cloth" sizes="(max-width: 760px) 100vw, 55vw" reveal parallax />
       <div className="intro-b">
         <div data-reveal="up"><h2>The skill already exists.</h2>
-          <p>SWAY exists to bridge that gap. We work with artisans across India to make pieces that honour where they come from and belong where you are.</p></div>
+          <p>Sway exists to bridge that gap. We work with artisans across India to make pieces that honour where they come from and belong where you are.</p></div>
         <Photo src={photo.introSmall} alt="Printer pressing a wooden block onto cloth" sizes="(max-width: 760px) 100vw, 32vw" reveal parallax />
       </div>
     </section>
@@ -55,7 +55,7 @@ export default function Home() {
       <Photo src={photo.story1} alt="Older printer in a cap stamping cloth by hand" sizes="(max-width: 760px) 100vw, 45vw" reveal parallax />
       <div data-reveal="up"><h2>It begins with a pattern.</h2>
         <p>Sometimes, it’s a familiar motif that catches our eye. Other times, it’s the way a pattern repeats or the little spaces in between.</p> <br />
-        <p>At SWAY, we enjoy exploring these details, finding new ways to work with traditional textiles while keeping their original character intact.</p>
+        <p>At Sway, we enjoy exploring these details, finding new ways to work with traditional textiles while keeping their original character intact.</p>
       </div>
     </section>
     <section className="story flip">

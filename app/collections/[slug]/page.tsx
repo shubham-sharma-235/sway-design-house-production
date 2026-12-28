@@ -28,9 +28,9 @@ export default async function CollectionPage({ params }: Props) {
   return (
     <div className="coll" data-tone={c.tone}>
       <header className="coll-top">
-        <Photo src={c.cover} alt={c.coverAlt} sizes="(max-width: 760px) 100vw, 60vw" eager parallax />
+        <Photo src={c.cover} alt={c.coverAlt} sizes="(max-width: 760px) 100vw, 74vw" eager parallax />
         <div>
-          <Lines as="h1" lines={[c.name]} /><p>{c.line}</p><QuoteButton piece={c.topic} label={c.cta} />
+          <Lines as="h1" lines={[c.name]} /><p>{c.line}</p><QuoteButton label={c.cta} />
         </div>
       </header>
 
@@ -43,12 +43,12 @@ export default async function CollectionPage({ params }: Props) {
       ) : <Grid />}
 
       <section className="coll-ask">
-        <div data-reveal="up"><h2>{c.ask}</h2><p>{c.askText}</p><QuoteButton piece={c.topic} label={c.cta} /></div>
+        <div data-reveal="up"><h2>{c.ask}</h2><p>{c.askText}</p><QuoteButton label={c.cta} /></div>
         <ol data-reveal="up">{c.steps.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
       </section>
 
       {other && <Link className="coll-next" href={`/collections/${other.slug}`}><span>Next collection</span><b>{other.name} <i aria-hidden="true">→</i></b></Link>}
-      <StickyCta name={c.name} label={c.cta} topic={c.topic} />
+      <StickyCta about={c.name} />
     </div>
   );
 }

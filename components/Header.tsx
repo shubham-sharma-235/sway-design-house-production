@@ -44,7 +44,7 @@ export default function Header() {
   const collections = ['/collections/sway-atelier', '/collections/sway-classics'].map(link);
   const inCollections = pathname.startsWith('/collections') || pathname.startsWith('/catalogue');
   const crafts = craftLinks.map((c) => <Link key={c.href} href={c.href} aria-current={pathname === c.href ? 'page' : undefined}>{c.label}</Link>);
-  const right = ['/contact', '/look-book'].map(link);
+  const right = ['/about', '/contact', '/look-book'].map(link);
 
   /** Opens on hover with a mouse, and on click, tap or Enter. */
   const dropdown = (id: string, label: string, here: boolean, items: ReactNode) => (

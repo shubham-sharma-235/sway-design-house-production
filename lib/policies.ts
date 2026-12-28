@@ -8,7 +8,7 @@ export type Block = string | string[]; // a paragraph, or a bulleted list
 export type Policy = { slug: string; title: string; updated: string; intro: string; parts: [string, Block[]][] };
 
 const { name, email } = site;
-const updated = 'December 23, 2026';
+const updated = 'December 28, 2026';
 
 export const policies: Policy[] = [
   {
@@ -16,7 +16,7 @@ export const policies: Policy[] = [
     intro: `This policy explains what personal information ${name} (“we”, “us”) collects through this website, why we collect it, and the choices you have.`,
     parts: [
       ['Information we collect', [
-        'You give us information when you fill in a form or write to us. It can include:',
+        'You give us information when you book a call, write to us or phone us. Calls are booked through Calendly, which collects your details on its own page and passes them to us. This can include:',
         ['Contact details: your name, email address and phone number', 'Request details: the piece you are interested in, quantity, sizes, colors, timing and delivery city', 'Anything else you choose to put in a message'],
         'Our hosting provider also receives basic technical information whenever a page loads, such as your IP address, browser type, the page requested and the time. In the past 12 months we have collected only the categories listed in this section.',
         'Please do not send us sensitive information, such as payment card numbers, government ID numbers or health details. We do not ask for it.',
@@ -27,11 +27,11 @@ export const policies: Policy[] = [
       ]],
       ['When we share it', [
         'We do not sell your personal information, and we do not share it for cross-context behavioral or targeted advertising. We disclose it only:',
-        ['To service providers that help us run the business, such as website hosting, email and delivery companies, and only for that work', 'When the law, a court order or a valid government request requires it', 'To protect the rights, property or safety of our customers, our business or others', 'To a new owner if the business is sold or merged, under the promises made in this policy'],
+        ['To service providers that help us run the business, such as website hosting, booking (Calendly), email and delivery companies, and only for that work', 'When the law, a court order or a valid government request requires it', 'To protect the rights, property or safety of our customers, our business or others', 'To a new owner if the business is sold or merged, under the promises made in this policy'],
       ]],
       ['Cookies and tracking', [
         'We do not set advertising or analytics cookies on this website. Your browser may keep temporary copies of pages and images so they load faster, and you can clear these in your browser settings.',
-        'Some images may load from an outside image service, which receives your IP address in order to send the picture. Links to Instagram, WhatsApp and other websites lead to services with their own privacy policies.',
+        'Some images may load from an outside image service, which receives your IP address in order to send the picture. Links to Calendly, Instagram, WhatsApp and other websites lead to services with their own privacy policies.',
       ]],
       ['Do Not Track and Global Privacy Control', [
         'We do not track visitors over time or across other websites, and we do not allow others to do so through this site for advertising. For that reason, the site works the same way whether or not your browser sends a Do Not Track or Global Privacy Control signal. If we ever begin selling or sharing personal information, we will treat a Global Privacy Control signal as a request to opt out.',

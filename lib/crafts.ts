@@ -41,7 +41,11 @@ const rows: {
       ['Dye', 'Colour reaches everything except the knots.'],
       ['Open', 'The threads come away and the dots appear.'],
     ],
-    photos: [['DSC09499', 'Close view of a blue bandhani jacket'], ['DSC09475', 'Sleeve of a black and sage bandhani jacket']],
+    photos: [
+      ['DSC09499', 'Close view of a blue bandhani jacket'],
+      ['DSC09475', 'Sleeve of a black and sage bandhani jacket'],
+      ['DSC09823', 'Hand in the pocket of a sage green bandhani jacket'],
+    ],
     piece: 'coral-bandhani-jacket', cover: 'DSC09823',
   },
   {
@@ -67,7 +71,11 @@ const rows: {
       ['Dye', 'Colour runs in and fades at the binding.'],
       ['Open', 'The cloth is untied, opened and dried.'],
     ],
-    photos: [['DSC07825', 'Man rinsing dyed cloth in a pool of water'], ['DSC09812', 'Sleeves of a fuchsia and ivory tie-dye jacket']],
+    photos: [
+      ['DSC09814', 'Close view of a fuchsia and ivory tie-dye jacket'],
+      ['IMG_4032.JPG_1', 'A large dye vat heating over a wood fire'],
+      ['DSC09812', 'Sleeves of a fuchsia and ivory tie-dye jacket'],
+    ],
     piece: 'fuchsia-tie-dye-jacket', cover: 'DSC09814',
   },
   {
@@ -93,7 +101,11 @@ const rows: {
       ['Dye', 'The cloth takes colour around the mud.'],
       ['Wash', 'The mud lifts off and the pattern stays.'],
     ],
-    photos: [['DSC07129', 'Hand pressing a carved block onto striped cloth'], ['DSC07820', 'Man washing a length of cloth in water']],
+    photos: [
+      ['DSC07129', 'Hand pressing a carved block onto striped cloth'],
+      ['DSC07820', 'Man washing a length of cloth in water'],
+      ['DSC09514', 'Close view of an indigo dabu jacket'],
+    ],
     piece: 'burgundy-dabu-jacket', cover: 'DSC09396',
   },
   {
@@ -119,7 +131,11 @@ const rows: {
       ['Print', 'The block is pressed onto cloth by hand, again and again.'],
       ['Finish', 'The cloth is dried, and washed where the dye needs it.'],
     ],
-    photos: [['A7C08022', 'Older printer in a cap stamping cloth by hand'], ['DSC07122', 'Printers gathered around a long table in the workshop']],
+    photos: [
+      ['A7C08022', 'Older printer in a cap stamping cloth by hand'],
+      ['DSC06570', 'Hand pressing a wooden block into a tray of blue colour'],
+      ['DSC09838', 'Close view of an ivory block-printed jacket'],
+    ],
     piece: 'ivory-patchwork-jacket', cover: 'DSC09669',
   },
   {
@@ -145,7 +161,11 @@ const rows: {
       ['Stitch', 'Each edge is turned and sewn by hand.'],
       ['Finish', 'Thread work outlines and joins the shapes.'],
     ],
-    photos: [['DSC06247', 'Hands cutting patterned cloth on a table'], ['DSC09299', 'Back of a rust red appliqué jacket']],
+    photos: [
+      ['DSC06247', 'Hands cutting patterned cloth on a table'],
+      ['DSC09307', 'Man in a rust red appliqué jacket'],
+      ['DSC09297', 'Back of a rust red appliqué jacket'],
+    ],
     piece: 'rust-applique-jacket', cover: 'DSC09307',
   },
 ];

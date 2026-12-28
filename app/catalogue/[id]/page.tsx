@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { QuoteButton } from '@/components/Cart';
 import Lines from '@/components/Lines';
 import Photo from '@/components/Photo';
+import StickyCta from '@/components/StickyCta';
 import { care, craftStories, handmade, products } from '@/lib/products';
+import '@/components/collections.css';
 import '../catalogue.css';
 import Views from './Views';
 
@@ -37,9 +38,8 @@ export default async function JacketPage({ params }: Props) {
         <div className="jacket-info">
           <Lines as="h1" lines={[p.name]} />
           <p className="jacket-intro">{p.description}</p>
+          <p className="colour-note">Want another colour? We can make it on request.</p>
           <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          <QuoteButton piece={p.name} />
-          <div className="colour-note"><p><strong>Want it in another colour?</strong> This piece can be made in different colours on request.</p><QuoteButton piece={p.name} className="quote-link" label="Ask about colours" /></div>
           {make.length > 0 && <details open><summary>Fabric and make</summary><dl>{make.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></details>}
           {p.fit && <details><summary>Fit</summary><p>{p.fit}</p></details>}
           {story && <details><summary>The craft</summary><p>{story}</p></details>}
@@ -53,5 +53,6 @@ export default async function JacketPage({ params }: Props) {
         <li key={n.id} data-reveal="up"><Link href={`/catalogue/${n.id}`}><Photo src={n.image} alt={n.alt} sizes="(max-width: 900px) 60vw, 30vw" /><h3>{n.name}</h3></Link></li>
       ))}</ul>
     </section>
+    <StickyCta about={p.name} now />
   </>);
 }

@@ -40,9 +40,10 @@
 .duo-pin { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; padding: 18px; border-radius: 50%; background: var(--paper); fill: var(--plum); pointer-events: none; transition: rotate 1.6s var(--glide); }
 .duo-panel:first-child:hover ~ .duo-pin { rotate: -180deg; } .duo-panel:nth-child(2):hover ~ .duo-pin { rotate: 180deg; }
 
-.coll-top { display: grid; grid-template-columns: 1fr 1fr; min-height: min(calc(100svh - var(--bar, 68px)), 780px); background: var(--plum); color: var(--paper); }
+.coll-top { display: grid; grid-template-columns: 73fr 27fr; min-height: min(calc(100svh - var(--bar, 68px)), 780px); background: var(--plum); color: var(--paper); }
 .coll[data-tone=brick] .coll-top { background: var(--green); }
-.coll-top > div:last-child { align-self: end; padding: clamp(32px, 5vw, 76px); } .coll-top h1 { font-size: clamp(30px, 4.6vw, 54px); } .coll-top p { font-size: 20px; margin: 18px 0 30px; }
+/* The text sits just above the middle. Raise or lower it with the last padding value. */
+.coll-top .photo img { object-position: 50% 32%; } .coll-top > div:last-child { align-self: center; padding: 24px clamp(20px, 2.4vw, 44px) clamp(80px, 16vh, 150px); } .coll-top h1 { font-size: clamp(28px, 3.1vw, 48px); } .coll-top p { font-size: clamp(16px, 1.3vw, 19px); margin: 14px 0 24px; }
 .coll-top .pill { background: var(--paper); color: var(--ink); } .coll-top .pill::before { background: var(--plum); } .coll-top .pill:hover { color: var(--paper); }
 .coll-body { padding: clamp(56px, 8vw, 120px) var(--gutter); }
 .coll-intro { max-width: 680px; margin-bottom: clamp(36px, 5vw, 72px); } .coll-intro h2, .coll-ask h2 { font-size: clamp(32px, 3.8vw, 56px); margin-bottom: 16px; color: #fff; } .coll-intro p, .coll-ask p { font-size: 19px; }
@@ -54,10 +55,13 @@
 .coll-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 40px; padding: clamp(40px, 5vw, 72px) var(--gutter); } .coll-next b { font: 400 clamp(32px, 4.4vw, 66px)/1.1 var(--display); letter-spacing: -.025em; } .coll-next i { display: inline-block; font-style: normal; transition: transform .8s var(--glide); } .coll-next:hover i { transform: translateX(14px); }
 .coll-ask p{color: #c4c4c4;}
 
-.stick { position: fixed; left: 50%; bottom: 20px; z-index: 19; display: flex; align-items: center; gap: 20px; width: max-content; padding: 6px 6px 6px 24px; border-radius: 99px; background: var(--paper); color: var(--ink); box-shadow: 0 6px 26px rgb(0 0 0 / .2); opacity: 0; transform: translate(-50%, 90px); transition: transform .9s var(--glide), opacity .5s; }
-.stick[data-show] { opacity: 1; transform: translate(-50%, 0); } .stick > span { font: 400 19px var(--display); }
+.stick { position: fixed; left: 50%; bottom: 20px; z-index: 19; display: flex; align-items: center; gap: 6px; width: max-content; padding: 6px; border-radius: 99px; background: var(--paper); color: var(--ink); box-shadow: 0 6px 26px rgb(0 0 0 / .2); opacity: 0; transform: translate(-50%, 90px); transition: transform .9s var(--glide), opacity .5s; }
+.stick[data-show] { opacity: 1; transform: translate(-50%, 0); }
+.wa { display: flex; align-items: center; gap: 9px; padding: 13px 20px; border-radius: 99px; font-weight: 600; white-space: nowrap; transition: background .4s; } .wa:hover { background: #efe6dc; } .wa svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.stick .pill { white-space: nowrap; } body:has(.stick) .chat { display: none; }
 @media (max-width: 760px) {
   .duo-panels, .coll-top, .coll-pieces, .coll-pieces[data-count="2"], .coll-ask { grid-template-columns: minmax(0, 1fr); }
   .coll-pieces[data-count="2"] { gap: 28px; } .duo-panel .photo { height: 68svh; } .duo-pin { width: 68px; height: 68px; margin: -34px 0 0 -34px; padding: 13px; } .coll-top .photo { height: 58svh; } .coll-top { min-height: 0; }
-  .stick { padding: 5px; } .stick > span { display: none; }
+  .coll-top > div:last-child { padding: 32px var(--gutter) 40px; }
+  .stick { padding: 5px; bottom: 16px; } .stick .wa { padding: 12px 16px; } .stick .pill { padding: 12px 20px; } body:has(.stick) .up { bottom: 84px; }
 }
