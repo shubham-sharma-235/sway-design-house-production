@@ -41,10 +41,10 @@ export default async function CollectionPage({ params }: Props) {
         </section>
       ) : <Grid />}
 
-      <section className="coll-ask">
+      {/* <section className="coll-ask">
         <div data-reveal="up"><h2>{c.ask}</h2><p>{c.askText}</p><QuoteButton label={c.cta} /></div>
         <ol data-reveal="up">{c.steps.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
-      </section>
+      </section> */}
 
       {other && <Link className="coll-next" href={`/collections/${other.slug}`}><span>Next collection</span><b>{other.name} <i aria-hidden="true">→</i></b></Link>}
       <StickyCta about={c.name} />
