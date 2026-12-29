@@ -1,0 +1,18 @@
+/* Photo grid: 4 in a row, 3 on tablets and small laptops, 2 on phones. */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.1vw, 18px); }
+.gallery button { display: block; width: 100%; cursor: zoom-in; } .gallery .photo { aspect-ratio: 4 / 5; background: #e9e4dd; }
+@media (max-width: 1100px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } }
+
+/* One photo, full screen */
+.lightbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden; background: #f4f1ec; color: var(--ink); }
+.lightbox::backdrop { background: none; } .lightbox[open] { animation: page .45s ease; } .lightbox[data-closing] { background: transparent; transition: background .38s ease; } .lightbox[data-closing] :is(.lightbox-top, .lightbox-step) { opacity: 0; }
+.lightbox-top { position: absolute; inset: 0 0 auto; z-index: 2; height: 64px; padding: 0 12px 0 clamp(20px, 2.4vw, 36px); display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-variant-numeric: tabular-nums; }
+.lightbox button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; transition: background .4s, opacity .3s; } .lightbox svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+@media (hover: hover) { .lightbox button:hover { background: rgb(0 0 0 / .07); } }
+.lightbox-view { position: absolute; inset: 64px clamp(8px, 6vw, 96px) 28px; }
+.lightbox-stage { position: absolute; inset: 0; cursor: zoom-in; touch-action: pan-y pinch-zoom; user-select: none; } .lightbox-stage[data-zoom] { cursor: zoom-out; touch-action: none; }
+.lightbox-photo { position: absolute; inset: 0; background: center / contain no-repeat; transform-origin: var(--at, center); transition: transform .7s var(--glide); } .lightbox-photo img { object-fit: contain; } .lightbox-stage[data-zoom] .lightbox-photo { transform: scale(2.2); }
+.lightbox-step { position: absolute; top: calc(50% - 6px); z-index: 2; } .lightbox-step[data-to=prev] { left: clamp(6px, 1.6vw, 24px); } .lightbox-step[data-to=next] { right: clamp(6px, 1.6vw, 24px); }
+.lightbox-ahead { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { .lightbox-view { inset: 60px 0 76px; } .lightbox-step { top: auto; bottom: 14px; } .lightbox-step[data-to=prev] { left: calc(50% - 60px); } .lightbox-step[data-to=next] { right: calc(50% - 60px); } }

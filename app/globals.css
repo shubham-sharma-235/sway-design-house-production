@@ -17,6 +17,8 @@ svg { display: block; }
 
 .photo { position: relative; overflow: hidden; background: var(--blush); }
 .photo-in { position: absolute; inset: 0; } .photo img { object-fit: cover; }
+/* Photos fade in once loaded. */
+@media (scripting: enabled) { .photo-in img { opacity: 0; transition: opacity .7s ease; } .photo-in img[data-ready] { opacity: 1; } }
 .photo-in[data-parallax] { inset: -4% 0; will-change: transform; }
 .pill { display: inline-block; background: var(--plum); color: var(--paper); border-radius: 99px; padding: 13px 28px; font-weight: 600; transition: background .25s, color .25s; }
 .pill:hover { background: var(--saffron); color: var(--ink); } .pill:disabled { opacity: .6; }

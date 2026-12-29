@@ -44,7 +44,7 @@
 .coll[data-tone=brick] .coll-top { background: var(--green); }
 /* The text sits just above the middle. Raise or lower it with the last padding value. */
 .coll-top .photo img { object-position: 50% 32%; } .coll-top > div:last-child { align-self: center; padding: 24px clamp(20px, 2.4vw, 44px) clamp(80px, 16vh, 150px); } .coll-top h1 { font-size: clamp(28px, 3.1vw, 48px); } .coll-top p { font-size: clamp(16px, 1.3vw, 19px); margin: 14px 0 24px; }
-.coll-top .pill { background: var(--paper); color: var(--ink); } .coll-top .pill::before { background: var(--plum); } .coll-top .pill:hover { color: var(--paper); }
+.coll-top .pill { background: var(--paper); color: var(--ink); } .coll-top .pill::before { background: var(--plum); } .coll-top .pill:hover { color: #ccc }
 .coll-body { padding: clamp(56px, 8vw, 120px) var(--gutter); }
 .coll-intro { max-width: 680px; margin-bottom: clamp(36px, 5vw, 72px); } .coll-intro h2, .coll-ask h2 { font-size: clamp(32px, 3.8vw, 56px); margin-bottom: 16px; color: #fff; } .coll-intro p, .coll-ask p { font-size: 19px; }
 .coll-pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.2vw, 32px); } .coll-pieces[data-count="2"] { grid-template-columns: 1fr 1fr; gap: 0; }

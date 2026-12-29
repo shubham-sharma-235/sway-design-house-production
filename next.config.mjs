@@ -13,7 +13,8 @@ const lookbook = list('lookbook', /\.pdf$/i)[0]; // the first PDF in /public/loo
 
 /** @type {import('next').NextConfig} */
 export default {
-  images: { qualities: [75, 90] },
+  // Resized photos are kept for 31 days. If you replace a photo, give the new file a new name.
+  images: { qualities: [75, 80, 90], minimumCacheTTL: 2678400 },
   // The catalogue now lives on the Atelier page. Jacket pages (/catalogue/...) are unchanged.
   async redirects() {
     return [{ source: '/catalogue', destination: '/collections/sway-atelier', permanent: false }];

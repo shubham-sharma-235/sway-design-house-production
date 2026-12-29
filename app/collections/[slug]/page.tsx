@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { QuoteButton } from '@/components/Cart';
+import Gallery from '@/components/Gallery';
 import Lines from '@/components/Lines';
 import Photo from '@/components/Photo';
 import StickyCta from '@/components/StickyCta';
@@ -36,9 +37,7 @@ export default async function CollectionPage({ params }: Props) {
 
       {c.photos ? (
         <section className="coll-body">
-          <ul className="coll-pieces" data-count={c.photos.length}>
-            {c.photos.map((src, i) => <li key={src}><Photo src={src} alt={`${c.name}, photo ${i + 1}`} sizes="(max-width: 760px) 100vw, 50vw" reveal /></li>)}
-          </ul>
+          <Gallery shots={c.photos} name={c.name} />
         </section>
       ) : <Grid />}
 
