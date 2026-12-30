@@ -1,9 +1,10 @@
 /** Everything you are likely to edit first: brand, contact details, photos, copy. */
 export const site = {
   name: 'Sway',
-  email: 'pr@swayatelier.com',
-  phone: '', // e.g. '+91 98123 45678'. While empty, the footer leaves it out
-  whatsapp: '', // with country code, digits only, e.g. '919812345678'. While empty, WhatsApp buttons open /contact
+  email: 'hello@swayatelier.com', // main email, also used in the policies
+  emailPr: 'pr@swayatelier.com', // second email, shown on the Contact page and in the footer
+  phone: '+91 9413345657',
+  whatsapp: '919413345657', // with country code, digits only
   calendly: 'https://calendly.com/pr-swayatelier/30min', // every "Request a quote" button
   instagram: 'https://www.instagram.com/sway.atlr/',
   facebook: 'https://www.facebook.com/',

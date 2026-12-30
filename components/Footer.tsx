@@ -1,7 +1,7 @@
 
 import Link from 'next/link';
 import { policies } from '@/lib/policies';
-import { phoneLink } from '@/lib/contact';
+import { instagramName, phoneLink } from '@/lib/contact';
 import { site } from '@/lib/site';
 import { QuoteButton } from './Cart';
 import './footer.css';
@@ -30,7 +30,9 @@ export default function Footer() {
         <section>
           <h3>Get in touch</h3>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={`mailto:${site.emailPr}`}>{site.emailPr}</a>
           {site.phone && <a href={phoneLink()}>{site.phone}</a>}
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${instagramName}`}>{instagramName}</a>
         </section>
       </div>
 

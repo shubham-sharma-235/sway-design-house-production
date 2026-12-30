@@ -10,8 +10,8 @@ const pick = (...names: string[]) => names.flatMap((n) => {
 });
 
 /**
- * Block printing: text from the approved page design. For the other crafts, the first line of
- * `technique` comes from the Craft Library sheet and the rest is draft text to review.
+ * Text comes from the look book. Appliqué is not in the look book, so its text is still a draft to review.
+ * The four steps for Bandhani, Dabu and Block printing are from the approved page design.
  */
 const rows: {
   id: string; technique: Technique; title: string; hindi: string; line: string;
@@ -20,18 +20,19 @@ const rows: {
 }[] = [
   {
     id: 'bandhani', technique: 'Bandhani', title: 'Bandhani', hindi: 'बांधनी',
-    line: 'One knot, one dot, tied by hand.',
+    line: 'The knot before the colour.',
     tabs: [
       ['Origin', [
-        'Bandhani takes its name from a word for tying. It has been practised in Rajasthan and Gujarat for generations.',
-        'Ours is made in Jodhpur and Kutch.',
+        'Before any dye touches the cloth, an artisan outside Jodhpur lifts a single point of fabric on her fingernail and binds it with thread. Then the next, and thousands more.',
+        'This is bandhej, from the Sanskrit bandh, “to bind”. It has been practised across Rajasthan for centuries, and was awarded Geographical Indication status in 2023.',
       ]],
       ['Technique', [
-        'Sections of cloth are tied before dyeing to resist colour and form the pattern.',
-        'Dyeing usually moves from light shades to dark, with fresh knots added between baths to protect each colour.',
+        'We work at zero grade, the finest the craft allows: around seven knots to the inch, so dense the eye reads them as lines rather than dots.',
+        'The cloth is a fine weave, chosen to hold a pinpoint knot without slipping.',
       ]],
       ['At Sway', [
-        'Look for diagonal lines, rings and small crosses. Some pieces add rows of white kantha stitch, and one joins black and sage cloth as patchwork.',
+        'After dyeing, the knots are released by hand and anchored with running stitch, a cousin of Japanese sashiko and Bengal’s kantha.',
+        'Motifs are then placed deliberately across shoulder, sleeve and hem.',
       ]],
     ],
     stepsTitle: 'From knot to cloth',
@@ -42,7 +43,7 @@ const rows: {
       ['Open', 'The threads come away and the dots appear.'],
     ],
     photos: [
-      ['DSC09499', 'Close view of a blue bandhani jacket'],
+      ['DSC09494', 'Close view of a blue bandhani jacket'],
       ['DSC09545', 'Hand in the pocket of a black bandhani jacket'],
       ['DSC09475', 'Sleeve of a black and sage bandhani jacket'],
     ],
@@ -50,26 +51,27 @@ const rows: {
   },
   {
     id: 'tie-dye', technique: 'Tie-dye', title: 'Tie and dye', hindi: 'टाई एंड डाई',
-    line: 'Fold, bind, and let the dye decide.',
+    line: 'The thread that lets colour in.',
     tabs: [
       ['Origin', [
-        'Cloth is folded and bound in many parts of the world. In Rajasthan, it has long been used to make bright, flowing patterns.',
-        'Ours is made in Jodhpur.',
+        'Our cloth is tied by a women’s self-help group in villages outside Amer and Jodhpur.',
+        'They work in household batches, at a pace set by hands, not machines.',
       ]],
       ['Technique', [
-        'Selected areas of a textile resist dye through binding or folding.',
-        'Colour runs into the open areas and fades where the binding holds. Some pieces keep the crinkle left by the ties.',
+        'Tie and dye is made by resistance, not print. The binding thread is uneven, so dye seeps along its thinner passages and leaves soft gradients.',
+        'Every technique has a name, such as Shibori, Ladora, Jalebi or Mothada Jaal. Each name is an instruction: how to gather, how tightly to bind, how many times to dip.',
       ]],
       ['At Sway', [
-        'You will see marbled surfaces, broad flowing lines and layered colour. Two of the jackets are finished with kantha stitch by hand.',
+        'Where most workshops press tie marks flat, we keep them. The ridges and puckers are proof the pattern was made by binding, and we trace them with running stitch by hand.',
+        'Two lengths tied to the same name never quite match. That is the point.',
       ]],
     ],
     stepsTitle: 'From fold to cloth',
     steps: [
-      ['Gather', 'The cloth is folded, rolled or crumpled.'],
-      ['Bind', 'Ties hold it firmly in place.'],
-      ['Dye', 'Colour runs in and fades at the binding.'],
-      ['Open', 'The cloth is untied, opened and dried.'],
+      ['Gather', 'The cloth is gathered, folded, coiled or knotted.'],
+      ['Bind', 'It is bound with unbleached cotton slub thread.'],
+      ['Dye', 'Colour seeps in along the thinner parts of the thread.'],
+      ['Open', 'The ties come off, and the ridges they leave are kept.'],
     ],
     photos: [
       ['DSC09636', 'Close view of an ochre and charcoal tie-dye jacket'],
@@ -80,24 +82,25 @@ const rows: {
   },
   {
     id: 'dabu-print', technique: 'Dabu print', title: 'Dabu', hindi: 'दाबू',
-    line: 'Printed in mud, revealed in dye.',
+    line: 'The mud before the indigo.',
     tabs: [
       ['Origin', [
-        'Dabu is a mud-resist print from Rajasthan. The pattern is stamped in paste rather than colour, and shows only after dyeing.',
-        'Ours is made in Bagru, near Jaipur, one of the places best known for it.',
+        'Dabu, from dabana, “to press”, is Rajasthan’s mud-resist block print. Ours is made in Bagru.',
+        'The pattern is printed not in colour but in earth, to keep colour out.',
       ]],
       ['Technique', [
-        'A resist paste is applied to cloth before dyeing, then removed to reveal the pattern.',
-        'The paste is mixed from ingredients such as clay, lime and gum. Sawdust is often scattered over the wet print to help it dry.',
+        'The cloth is first treated with harad (myrobalan) to prepare it for dye. The mud is then printed length by length, with no guide but the printer’s eye.',
+        'Sawdust is scattered over the wet paste to set it. The cloth dries in the sun until the mud cracks into fine veins.',
       ]],
       ['At Sway', [
-        'Here it becomes brushstrokes, zigzags, leaves and small flowers. Several jackets are finished with a contrasting running stitch.',
+        'Cloth printed in earth, coloured by plants.',
+        'Every length differs: in shade, in how the resist breaks, in the hand of the block.',
       ]],
     ],
     stepsTitle: 'From block to cloth',
     steps: [
-      ['Carve', 'The motif is cut into a wooden block'],
-      ['Mix', 'Die or paste is spread early in a tray.'],
+      ['Carve', 'The motif is cut into a wooden block.'],
+      ['Mix', 'Dye or paste is spread evenly in a tray.'],
       ['Print', 'The block is pressed onto cloth by hand, again and again.'],
       ['Finish', 'The cloth is dried, and washed where the dye needs it.'],
     ],
@@ -110,18 +113,19 @@ const rows: {
   },
   {
     id: 'block-print', technique: 'Block print', title: 'Block printing', hindi: 'ब्लॉक प्रिंटिंग',
-    line: 'One block, one impression, repeated by hand.',
+    line: 'The cloth beneath the cloth.',
     tabs: [
       ['Origin', [
-        'Hand block printing has deep roots in western India. In Rajasthan, the towns of Sanganer and Bagru are well known for it.',
-        'Gujarat has its own printing traditions, among them Ajrakh from Kutch. Each region is known for its motifs and colours.',
+        'Block printing is among the oldest printing crafts, and the least forgiving: no registration pins, no second attempt.',
+        'For four centuries, Rajasthan’s Chhipa printers have kept it alive, from Sanganer’s fine florals to Bagru’s earthy natural dyes.',
       ]],
       ['Technique', [
-        'Designs are transferred onto fabric using carved blocks.',
-        'There is usually one block for each colour. The printer uses the edge of the last impression to place the next.',
+        'Each design is carved into seasoned teak or sheesham wood, one block per colour.',
+        'The block is struck by hand down the length of the table.',
       ]],
       ['At Sway', [
-        'Expect small flowering buti, paisley and all-over geometrics. On some jackets, loops of coloured thread are worked across the pockets.',
+        'Beneath every printed cloth lies the achada, a padded base cloth that absorbs stray colour from every print. None of it is planned, and none of it is repeatable.',
+        'Most workshops discard it. We cut ours into jackets and shirts.',
       ]],
     ],
     stepsTitle: 'From block to cloth',
