@@ -43,8 +43,8 @@ const rows: {
     ],
     photos: [
       ['DSC09499', 'Close view of a blue bandhani jacket'],
+      ['DSC09545', 'Hand in the pocket of a black bandhani jacket'],
       ['DSC09475', 'Sleeve of a black and sage bandhani jacket'],
-      ['DSC09823', 'Hand in the pocket of a sage green bandhani jacket'],
     ],
     piece: 'coral-bandhani-jacket', cover: 'DSC09823',
   },
@@ -72,8 +72,8 @@ const rows: {
       ['Open', 'The cloth is untied, opened and dried.'],
     ],
     photos: [
-      ['DSC09814', 'Close view of a fuchsia and ivory tie-dye jacket'],
-      ['IMG_4032.JPG_1', 'A large dye vat heating over a wood fire'],
+      ['DSC09636', 'Close view of an ochre and charcoal tie-dye jacket'],
+      ['DSC09335', 'Close view of a rose and ivory tie-dye jacket'],
       ['DSC09812', 'Sleeves of a fuchsia and ivory tie-dye jacket'],
     ],
     piece: 'fuchsia-tie-dye-jacket', cover: 'DSC09814',
@@ -94,17 +94,17 @@ const rows: {
         'Here it becomes brushstrokes, zigzags, leaves and small flowers. Several jackets are finished with a contrasting running stitch.',
       ]],
     ],
-    stepsTitle: 'From mud to cloth',
+    stepsTitle: 'From block to cloth',
     steps: [
-      ['Mix', 'Clay, lime and gum are worked into a paste.'],
-      ['Print', 'The paste is stamped on with carved blocks.'],
-      ['Dye', 'The cloth takes colour around the mud.'],
-      ['Wash', 'The mud lifts off and the pattern stays.'],
+      ['Carve', 'The motif is cut into a wooden block'],
+      ['Mix', 'Die or paste is spread early in a tray.'],
+      ['Print', 'The block is pressed onto cloth by hand, again and again.'],
+      ['Finish', 'The cloth is dried, and washed where the dye needs it.'],
     ],
     photos: [
-      ['DSC07129', 'Hand pressing a carved block onto striped cloth'],
-      ['DSC07820', 'Man washing a length of cloth in water'],
       ['DSC09514', 'Close view of an indigo dabu jacket'],
+      ['DSC09798', 'Close view of an earth brown dabu jacket'],
+      ['DSC09457', 'Collar of a charcoal dabu jacket with a leaf pattern'],
     ],
     piece: 'burgundy-dabu-jacket', cover: 'DSC09396',
   },
@@ -133,10 +133,10 @@ const rows: {
     ],
     photos: [
       ['A7C08022', 'Older printer in a cap stamping cloth by hand'],
+      ['DSC07122', 'Printers gathered around a long table in the workshop'],
       ['DSC06570', 'Hand pressing a wooden block into a tray of blue colour'],
-      ['DSC09838', 'Close view of an ivory block-printed jacket'],
     ],
-    piece: 'ivory-patchwork-jacket', cover: 'DSC09669',
+    piece: 'ivory-patchwork-jacket', cover: 'DSC09737',
   },
   {
     id: 'applique', technique: 'Appliqué', title: 'Appliqué', hindi: 'एप्लीक',
@@ -162,19 +162,20 @@ const rows: {
       ['Finish', 'Thread work outlines and joins the shapes.'],
     ],
     photos: [
-      ['DSC06247', 'Hands cutting patterned cloth on a table'],
       ['DSC09307', 'Man in a rust red appliqué jacket'],
       ['DSC09297', 'Back of a rust red appliqué jacket'],
+      ['DSC09299', 'Rust red appliqué jacket from behind, arms held out'],
     ],
     piece: 'rust-applique-jacket', cover: 'DSC09307',
   },
 ];
 
+/** All photos on a craft page belong to that craft. Change them in `photos` and `cover` above. */
 export const crafts = rows.map(({ photos, piece, cover, ...r }) => ({
   ...r,
   photos: photos.flatMap(([n, alt]) => pick(n).map((src) => ({ src, alt }))),
   cover: pick(cover)[0] ?? '',
-  /** The jacket shown under "Pieces in this craft". Falls back to the first one in this craft. */
-  piece: products.find((p) => p.id === piece) ?? products.find((p) => p.technique === r.technique),
+  /** Every jacket in this craft, for "Pieces in this craft". The one named in `piece` comes first. */
+  pieces: products.filter((p) => p.technique === r.technique && p.image).sort((a, b) => Number(b.id === piece) - Number(a.id === piece)),
 }));
 export type Craft = (typeof crafts)[number];

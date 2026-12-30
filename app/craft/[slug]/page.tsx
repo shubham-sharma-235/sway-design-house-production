@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Photo from '@/components/Photo';
-import { collections } from '@/lib/collections';
+import { site } from '@/lib/site';
 import { crafts } from '@/lib/crafts';
 import CraftTabs from '../CraftTabs';
 import '../craft.css';
@@ -21,7 +21,8 @@ export default async function CraftPage({ params }: Props) {
   const { slug } = await params;
   const craft = crafts.find((c) => c.id === slug);
   if (!craft) notFound();
-  const atelier = collections.find((c) => c.slug === 'sway-atelier');
+  const shown = craft.pieces.slice(0, 3), total = craft.pieces.length;
+  const name = craft.title.toLowerCase();
 
   return (
     <div className="cr-page">
@@ -45,9 +46,16 @@ export default async function CraftPage({ params }: Props) {
 
       <section className="cr-pieces">
         <h2>Pieces in this craft</h2>
-        <ul>
-          {craft.piece && <li><Link href={`/catalogue/${craft.piece.id}`}><Photo src={craft.piece.image} alt={craft.piece.alt} sizes="(max-width: 860px) 50vw, 48vw" reveal /><h3>{craft.piece.name}</h3><p>Explore</p></Link></li>}
-          {atelier && <li><Link href={`/collections/${atelier.slug}`}><Photo src={atelier.cover} alt="Two models in Sway jackets in a field" sizes="(max-width: 860px) 50vw, 48vw" reveal /><h3>Atelier jackets</h3><p>See all</p></Link></li>}
+        <ul data-few={shown.length < 2 || undefined}>
+          {shown.map((p) => (
+            <li key={p.id}><Link href={`/catalogue/${p.id}`}><Photo src={p.image} alt={p.alt} sizes="(max-width: 860px) 50vw, 25vw" reveal /><h3>{p.name}</h3><p>Explore</p></Link></li>
+          ))}
+          {/* The last card opens the catalogue with only this craft showing. With a single jacket there is nothing more to list, so it offers a quote. */}
+          <li className="cr-all">
+            {total > 1
+              ? <Link href={`/collections/sway-atelier?craft=${craft.id}`}><Photo src={craft.cover} alt="" sizes="(max-width: 860px) 50vw, 25vw" /><div><h3>All {total} {name} jackets</h3><p>See all</p></div></Link>
+              : <a href={site.calendly} target="_blank" rel="noopener noreferrer"><Photo src={shown[0]?.photos[2] ?? craft.cover} alt="" sizes="50vw" /><div><h3>Want your own piece in {name}?</h3><p>Request a quote</p></div></a>}
+          </li>
         </ul>
       </section>
 

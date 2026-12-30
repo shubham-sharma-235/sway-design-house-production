@@ -50,6 +50,7 @@ export const photo = {
   craft2: slot('DSC09814', 'photo-1640292343595-889db1c8262e'),
   craft3: slot('DSC09396', 'photo-1558703374-f9a51255e1cc'),
   craft4: slot('DSC09823', 'photo-1544031089-3ebe8bf549b0'),
+  craft5: slot('DSC09307', '/assets/product-photos/DSC09307.jpg'),
 
   // Workshop row
   stage1: slot('/assets/DSC07129.jpg', '/assets/DSC07129.jpg'),

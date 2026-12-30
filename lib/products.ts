@@ -16,7 +16,7 @@ const rows: Row[] = [
   // Ecom sheet: SW-JK-BDH-003
   {
     id: 'coral-bandhani-jacket', sku: 'SWAY-JKT-001', name: 'Coral Bandhani Jacket', colour: 'Coral pink', technique: 'Bandhani',
-    photos: ['DSC09253'],
+    photos: ['DSC09253', 'DSC09255', 'DSC09257', 'DSC09258', 'DSC09260', 'DSC09264', 'DSC09266'],
     description: 'Fine diagonal lines of Bandhani run across coral-pink cloth, giving this lapel jacket the appearance of a woven rhythm. Each tiny mark begins with a knot tied before dyeing. The gently tailored shape makes it equally at home over a dress or a simple shirt.',
     origin: 'Jodhpur and Kutch (Rajasthan and Gujarat)', fabric: 'Georgette silk and cotton', composition: '80% silk, 20% cotton', lining: 'Pure cotton', closure: 'Mother-of-pearl buttons',
     pattern: 'Diagonal striped tie-dye with yellow and ivory accents; horizontal back yoke with overlay pattern',

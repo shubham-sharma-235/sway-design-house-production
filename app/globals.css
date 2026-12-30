@@ -71,8 +71,9 @@ svg { display: block; }
 .crafts { display: flex; height: 600px; gap: 6px; }
 .craft { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; text-align: left; color: #fff; transition: flex-grow 1.1s var(--glide); } .craft[data-active] { flex-grow: 2.3; }
 .craft .photo { position: absolute; inset: 0 auto 0 50%; width: 42vw; margin-left: -21vw; } .craft .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(43 20 49 / .85)); }
-.craft-text { position: absolute; inset: auto 24px 26px; } .craft-text b { font: 400 30px var(--display); letter-spacing: -.02em; }
+.craft-text { position: absolute; inset: auto clamp(12px, 1.6vw, 24px) 26px; } .craft-text b { display: block; font: 400 clamp(19px, 2vw, 30px)/1.15 var(--display); letter-spacing: -.02em; }
 .craft-text > span { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .4s; } .craft-text em { overflow: hidden; font-style: normal; max-width: 34ch; }
+.craft-text i { display: block; width: max-content; margin-top: 10px; font-style: normal; font-weight: 600; border-bottom: 1px solid; }
 .craft[data-active] .craft-text > span { grid-template-rows: 1fr; opacity: 1; }
 .craft-text small{display: none!important;}
 
@@ -150,7 +151,7 @@ svg { display: block; }
   .nav { display: none; } .burger { display: flex; } .tools { gap: 0; margin-right: -10px; } .icon.burger { align-items: flex-start; }
   .found { grid-template-columns: 1fr; gap: 12px; } .intro, .story, .contact { grid-template-columns: 1fr; } .intro-a { min-height: 0; aspect-ratio: 4/5; } .story.flip div:first-child { order: 0; } 
   .trio { height: 78svh; } .trio .photo:nth-child(3) { display: none; }
-  .crafts { flex-direction: column; height: 680px; } .craft .photo { inset: 0; width: auto; margin: 0; } .stages { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 58vw; overflow-x: auto; margin-right: calc(var(--gutter) * -1); }
+  .crafts { flex-direction: column; height: 720px; } .craft-text b { font-size: 25px; } .craft .photo { inset: 0; width: auto; margin: 0; } .stages { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 58vw; overflow-x: auto; margin-right: calc(var(--gutter) * -1); }
   .values { gap: 28px 16px; } .values h3 { font-size: 21px; } .grid { grid-template-columns: 1fr 1fr; gap: 32px 12px; } .card-row { flex-wrap: wrap; gap: 0 12px; } .card h2 { font-size: 18px; }
   .hero h1, .banner h2, .page-hero h1 { font-size: 40px; } .hero-text { bottom: 96px; }
   .footer-cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; } .newsletter { grid-column: 1 / -1; max-width: none; } .footer-cols > * { min-width: 0; } .footer-cols > :last-child { grid-column: 1 / -1; } .small { padding-bottom: 64px; text-align: center; }
