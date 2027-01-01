@@ -6,12 +6,12 @@
 .cr { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
 /* Each photo is one full screen tall. */
 .cr-photos .photo { height: calc(100svh - var(--bar)); min-height: 460px; }
-.cr-side { position: sticky; top: var(--bar); min-height: calc(100svh - var(--bar)); display: flex; flex-direction: column; justify-content: center; padding: 36px clamp(28px, 6vw, 120px); }
+.cr-side { position: sticky; top: var(--bar); min-height: calc(100svh - var(--bar)); display: flex; flex-direction: column; justify-content: center; padding: 28px clamp(28px, 5vw, 120px); }
 .cr-side h1 { font-size: clamp(23px, 1.95vw, 30px); line-height: 1.3; color: var(--deep); } .cr-side h1 span { color: #767672; white-space: nowrap; }
-.cr-line { margin-top: 26px; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.35; color: var(--deep); }
-.cr-tabs { display: flex; justify-content: space-between; gap: 20px; margin: clamp(26px, 5vh, 62px) 0 clamp(22px, 4vh, 50px); }
+.cr-line { margin-top: clamp(12px, 3vh, 26px); font-size: clamp(18px, 1.55vw, 24px); line-height: 1.35; color: var(--deep); }
+.cr-tabs { display: flex; justify-content: space-between; gap: 20px; margin: clamp(18px, 4.5vh, 62px) 0 clamp(14px, 3.4vh, 50px); }
 .cr-tabs button { padding: 8px 0; font-size: 16px; white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .7s var(--glide), color .3s; } .cr-tabs button:hover, .cr-tabs button[aria-selected=true] { background-size: 100% 1.5px; } .cr-tabs button[aria-selected=true] { color: var(--deep); }
-.cr-text { min-height: 190px; font-size: 16px; line-height: 1.85; animation: page .7s ease; } .cr-text p + p { margin-top: 20px; }
+.cr-text { min-height: 190px; font-size: 15.5px; line-height: 1.7; animation: page .7s ease; } .cr-text p + p { margin-top: 14px; }
 
 .cr-steps { background: var(--deep); color: #fff; padding: clamp(48px, 5vw, 76px) var(--edge); }
 .cr-steps ol { list-style: none; padding: 0; margin: clamp(26px, 2.6vw, 40px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px clamp(16px, 2.7vw, 44px); } .cr-steps li { border-top: 1.5px solid rgb(255 255 255 / .6); padding-top: 16px; }
@@ -35,4 +35,6 @@
   .cr-photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .cr-photos::-webkit-scrollbar { display: none; } .cr-photos .photo { flex: 0 0 90%; height: 74svh; scroll-snap-align: start; }
   .cr { grid-template-columns: minmax(0, 1fr); } .cr-side { position: static; min-height: 0; padding: 40px var(--edge) 48px; } .cr-text { min-height: 0; line-height: 1.8; } .cr-line { margin-top: 14px; }
   .cr-steps ol, .cr-pieces ul, .cr-pieces ul[data-few] { grid-template-columns: 1fr 1fr; } .cr-others ul { grid-template-columns: 1fr 1fr; } .cr-others .photo { height: 62vw; } .cr-others span { padding: 14px 12px 28px; font-size: 15px; } .cr-pieces h3 { font-size: 16px; }
+  /* Keeps the chat button off the text. */
+  body:has(.cr-page) .chat { left: auto; right: 20px; bottom: 84px; }
 }

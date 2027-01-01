@@ -10,25 +10,25 @@ const pick = (...names: string[]) => names.flatMap((n) => {
 });
 
 /**
- * Text comes from the look book. Appliqué is not in the look book, so its text is still a draft to review.
- * The four steps for Bandhani, Dabu and Block printing are from the approved page design.
+ * Process photos are in /public/assets/craft, for example bandhani-1.jpg. To use a better copy, save it under the same name.
+ * `photos` is in order of preference: missing files are skipped and the first three found are shown (`show` changes the number).
  */
 const rows: {
   id: string; technique: Technique; title: string; hindi: string; line: string;
   tabs: [string, string[]][]; stepsTitle: string; steps: [string, string][];
-  photos: [string, string][]; piece: string; cover: string;
+  photos: [string, string][]; show?: number; piece: string; cover: string;
 }[] = [
   {
     id: 'bandhani', technique: 'Bandhani', title: 'Bandhani', hindi: 'बांधनी',
     line: 'The knot before the colour.',
     tabs: [
       ['Origin', [
-        'Before any dye touches the cloth, an artisan outside Jodhpur lifts a single point of fabric on her fingernail and binds it with thread. Then the next, and thousands more.',
-        'This is bandhej, from the Sanskrit bandh, “to bind”. It has been practised across Rajasthan for centuries, and was awarded Geographical Indication status in 2023.',
+        'Bandhani, also known as Bandhej, derives its name from the Sanskrit word bandh, meaning to bind. Early visual references to this textile tradition can be found in the paintings of the Ajanta caves.',
+        'Deeply rooted in the cultural heritage of Gujarat and Rajasthan, Bandhani is traditionally associated with weddings, festivals and auspicious occasions. Craft centres such as Kutch, Jamnagar and Jaipur have developed their own distinctive patterns, colours and degrees of intricacy.',
       ]],
       ['Technique', [
-        'We work at zero grade, the finest the craft allows: around seven knots to the inch, so dense the eye reads them as lines rather than dots.',
-        'The cloth is a fine weave, chosen to hold a pinpoint knot without slipping.',
+        'A predetermined design is marked onto the fabric, following which tiny portions of the textile are individually pinched and tightly bound with thread. The fabric is then immersed in a dye bath, allowing the tied areas to resist the colour.',
+        'For multicoloured compositions, the process of tying and dyeing is repeated in successive stages. Once the threads are released, thousands of delicate dots emerge, forming intricate geometric, floral and figurative patterns.',
       ]],
       ['At Sway', [
         'After dyeing, the knots are released by hand and anchored with running stitch, a cousin of Japanese sashiko and Bengal’s kantha.',
@@ -43,9 +43,9 @@ const rows: {
       ['Open', 'The threads come away and the dots appear.'],
     ],
     photos: [
-      ['DSC09494', 'Close view of a blue bandhani jacket'],
-      ['DSC09545', 'Hand in the pocket of a black bandhani jacket'],
-      ['DSC09475', 'Sleeve of a black and sage bandhani jacket'],
+      ['bandhani-1', 'Hands binding small points of white cloth with thread'],
+      ['bandhani-2', 'Hands tying tiny knots in black cloth'],
+      ['bandhani-3', 'Blue cloth covered in rows of tied knots'],
     ],
     piece: 'coral-bandhani-jacket', cover: 'DSC09823',
   },
@@ -54,14 +54,15 @@ const rows: {
     line: 'The thread that lets colour in.',
     tabs: [
       ['Origin', [
-        'Our cloth is tied by a women’s self-help group in villages outside Amer and Jodhpur.',
-        'They work in household batches, at a pace set by hands, not machines.',
+        'Tie & Dye is a centuries-old textile practice found across several cultures, including India and Japan. In India, resist-dyeing traditions have flourished particularly in Rajasthan and Gujarat, forming an integral part of the region’s textile heritage.',
+        'Different methods of manipulating fabric before dyeing have given rise to distinctive patterns and regional expressions, ranging from rhythmic lines to fluid, organic compositions.',
       ]],
       ['Technique', [
-        'Tie and dye is made by resistance, not print. The binding thread is uneven, so dye seeps along its thinner passages and leaves soft gradients.',
-        'Every technique has a name, such as Shibori, Ladora, Jalebi or Mothada Jaal. Each name is an instruction: how to gather, how tightly to bind, how many times to dip.',
+        'The fabric is folded, twisted, gathered, stitched or tightly bound before being immersed in a dye bath. These manipulations restrict the penetration of colour into selected areas of the textile.',
+        'Once the bindings are removed, the resisted areas reveal patterns in their original colour. Variations in folding, pressure and dye absorption create distinctive tonal transitions, making each handcrafted textile unique.',
       ]],
       ['At Sway', [
+        'Our cloth is tied by a women’s self-help group in villages outside Amer and Jodhpur.',
         'Where most workshops press tie marks flat, we keep them. The ridges and puckers are proof the pattern was made by binding, and we trace them with running stitch by hand.',
         'Two lengths tied to the same name never quite match. That is the point.',
       ]],
@@ -73,10 +74,15 @@ const rows: {
       ['Dye', 'Colour seeps in along the thinner parts of the thread.'],
       ['Open', 'The ties come off, and the ridges they leave are kept.'],
     ],
+    // tie-dye-2 and tie-dye-3 appear once those files are in /public/assets/craft. Until then your workshop photos fill in.
     photos: [
+      ['tie-dye-1', 'Hands lifting a twisted length of blue cloth out of a dye vat'],
+      ['tie-dye-2', 'Blue tie-dye cloth with a round pattern'],
+      ['tie-dye-3', 'Cloth bound with thread, ready to open'],
+      ['IMG_4032.JPG_1', 'A large dye vat heating over a wood fire'],
+      ['DSC07825', 'Man rinsing a length of dyed cloth'],
       ['DSC09636', 'Close view of an ochre and charcoal tie-dye jacket'],
       ['DSC09335', 'Close view of a rose and ivory tie-dye jacket'],
-      ['DSC09812', 'Sleeves of a fuchsia and ivory tie-dye jacket'],
     ],
     piece: 'fuchsia-tie-dye-jacket', cover: 'DSC09814',
   },
@@ -85,14 +91,15 @@ const rows: {
     line: 'The mud before the indigo.',
     tabs: [
       ['Origin', [
-        'Dabu, from dabana, “to press”, is Rajasthan’s mud-resist block print. Ours is made in Bagru.',
-        'The pattern is printed not in colour but in earth, to keep colour out.',
+        'Dabu is a traditional mud-resist printing technique from Rajasthan, with Akola, Bagru and Balotra among its prominent craft centres. Practised across generations by artisan communities, the craft draws upon locally available materials and traditional dyeing practices.',
+        'Historically used to create everyday garments and regional textiles, Dabu is recognised for its earthy palette, intricate motifs and association with indigo dyeing.',
       ]],
       ['Technique', [
-        'The cloth is first treated with harad (myrobalan) to prepare it for dye. The mud is then printed length by length, with no guide but the printer’s eye.',
-        'Sawdust is scattered over the wet paste to set it. The cloth dries in the sun until the mud cracks into fine veins.',
+        'A resist paste is prepared using clay, lime, natural gum and wheat residue. Hand-carved wooden blocks are used to transfer this paste onto the fabric, followed by a sprinkling of sawdust to absorb excess moisture.',
+        'Once dried, the fabric is immersed in a dye bath. The mud-covered areas resist the dye, preserving the colour underneath. Washing away the dried paste reveals the printed motifs. The process may be repeated to achieve multiple layers of colour and pattern.',
       ]],
       ['At Sway', [
+        'Ours is made in Bagru.',
         'Cloth printed in earth, coloured by plants.',
         'Every length differs: in shade, in how the resist breaks, in the hand of the block.',
       ]],
@@ -104,10 +111,12 @@ const rows: {
       ['Print', 'The block is pressed onto cloth by hand, again and again.'],
       ['Finish', 'The cloth is dried, and washed where the dye needs it.'],
     ],
+    show: 4,
     photos: [
-      ['DSC09514', 'Close view of an indigo dabu jacket'],
-      ['DSC09798', 'Close view of an earth brown dabu jacket'],
-      ['DSC09457', 'Collar of a charcoal dabu jacket with a leaf pattern'],
+      ['dabu-1', 'Hands pressing a carved block of mud paste onto cloth beside sawdust'],
+      ['dabu-2', 'Hand printing rows of triangles in mud, with a bowl of sawdust'],
+      ['dabu-3', 'Sawdust falling from a sieve onto blue printed cloth'],
+      ['dabu-4', 'Flowers printed in mud, half covered in sawdust'],
     ],
     piece: 'burgundy-dabu-jacket', cover: 'DSC09396',
   },
@@ -147,14 +156,15 @@ const rows: {
     line: 'Small pieces, stitched into a whole.',
     tabs: [
       ['Origin', [
-        'Appliqué builds a pattern by stitching one cloth onto another. In Rajasthan, the Barmer region is known for this kind of handwork.',
-        'Ours is made in Barmer.',
+        'Appliqué is a textile tradition practised across cultures, with distinct regional expressions in Rajasthan, Gujarat, Odisha and Bihar. In western India, communities have historically used this technique to repurpose fabric remnants into decorative and functional textiles. In Odisha, the craft of Pipili is closely associated with the ceremonial textiles of the Jagannath Temple.',
+        'Rooted in both resourcefulness and artistic expression, appliqué transforms fragments of fabric into intricate visual compositions.',
       ]],
       ['Technique', [
-        'Fabric pieces are placed onto a base textile and secured with stitches.',
-        'Edges are turned under so each shape sits neatly. Extra thread work can then be added on top.',
+        'Motifs are cut from pieces of fabric and carefully arranged over a base textile to form a composition. Each piece is secured using fine hand stitches, often with its edges turned inward for a clean finish.',
+        'The interplay of layered fabrics, contrasting colours and visible stitches creates depth and texture. Variations such as reverse appliqué involve cutting through the upper layer to reveal the fabric beneath.',
       ]],
       ['At Sway', [
+        'Ours is made in Barmer.',
         'Our rust jacket is covered in small leaves, with orange thread work running in curved vertical panels.',
       ]],
     ],
@@ -166,18 +176,18 @@ const rows: {
       ['Finish', 'Thread work outlines and joins the shapes.'],
     ],
     photos: [
+      ['applique-1', 'Hands stitching grey leaf shapes onto dark cloth'],
       ['DSC09307', 'Man in a rust red appliqué jacket'],
       ['DSC09297', 'Back of a rust red appliqué jacket'],
-      ['DSC09299', 'Rust red appliqué jacket from behind, arms held out'],
     ],
     piece: 'rust-applique-jacket', cover: 'DSC09307',
   },
 ];
 
 /** All photos on a craft page belong to that craft. Change them in `photos` and `cover` above. */
-export const crafts = rows.map(({ photos, piece, cover, ...r }) => ({
+export const crafts = rows.map(({ photos, show = 3, piece, cover, ...r }) => ({
   ...r,
-  photos: photos.flatMap(([n, alt]) => pick(n).map((src) => ({ src, alt }))),
+  photos: photos.flatMap(([n, alt]) => pick(n).map((src) => ({ src, alt }))).slice(0, show),
   cover: pick(cover)[0] ?? '',
   /** Every jacket in this craft, for "Pieces in this craft". The one named in `piece` comes first. */
   pieces: products.filter((p) => p.technique === r.technique && p.image).sort((a, b) => Number(b.id === piece) - Number(a.id === piece)),
